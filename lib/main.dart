@@ -7,6 +7,7 @@ import 'features/auth/presentation/pages/auth_gate.dart';
 import 'features/auth/presentation/pages/auth_pages.dart';
 import 'features/auth/presentation/pages/login_page.dart';
 import 'features/home/presentation/pages/home_page.dart';
+import 'features/petani/presentation/pages/petani_pages.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -43,6 +44,32 @@ class MyApp extends StatelessWidget {
     AuthPages.routeName: (context) => const AuthPages(),
     LoginPage.routeName: (context) => const LoginPage(),
     HomePage.routeName: (context) => const HomePage(),
+    PetaniHomePage.routeName: (context) => const PetaniHomePage(),
+    PetaniLandListPage.routeName: (context) => const PetaniLandListPage(),
+    PetaniAddLandPage.routeName: (context) => const PetaniAddLandPage(),
+    PetaniLandDetailPage.routeName: (context) => const PetaniLandDetailPage(),
+    PetaniScheduleListPage.routeName: (context) =>
+        const PetaniScheduleListPage(),
+    PetaniScheduleFormPage.routeName: (context) =>
+        const PetaniScheduleFormPage(),
+    PetaniSchedulePreviewPage.routeName: (context) =>
+        const PetaniSchedulePreviewPage(),
+    PetaniScheduleDetailPage.routeName: (context) =>
+        const PetaniScheduleDetailPage(),
+    PetaniScheduleAdjustmentPage.routeName: (context) =>
+        const PetaniScheduleAdjustmentPage(),
+    PetaniJournalPage.routeName: (context) => const PetaniJournalPage(),
+    PetaniActivityDetailPage.routeName: (context) =>
+        const PetaniActivityDetailPage(),
+    PetaniHarvestPage.routeName: (context) => const PetaniHarvestPage(),
+    PetaniShareDataPage.routeName: (context) => const PetaniShareDataPage(),
+    PetaniGrantAccessPage.routeName: (context) => const PetaniGrantAccessPage(),
+    PetaniManageAccessPage.routeName: (context) =>
+        const PetaniManageAccessPage(),
+    PetaniNotificationsPage.routeName: (context) =>
+        const PetaniNotificationsPage(),
+    PetaniProfilePage.routeName: (context) => const PetaniProfilePage(),
+    PetaniEditProfilePage.routeName: (context) => const PetaniEditProfilePage(),
   };
 
   @override
