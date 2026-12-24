@@ -4,6 +4,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'core/theme/app_theme.dart';
 import 'features/auth/presentation/pages/auth_gate.dart';
+import 'features/auth/presentation/pages/auth_ui_preview_page.dart';
 import 'features/auth/presentation/pages/login_page.dart';
 import 'features/home/presentation/pages/home_page.dart';
 
@@ -35,10 +36,11 @@ Future<void> main() async {
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
-  static const String initialRoute = AuthGate.routeName;
+  static const String initialRoute = AuthUiPreviewPage.routeName;
 
   static final Map<String, WidgetBuilder> routes = {
     AuthGate.routeName: (context) => const AuthGate(),
+    AuthUiPreviewPage.routeName: (context) => const AuthUiPreviewPage(),
     LoginPage.routeName: (context) => const LoginPage(),
     HomePage.routeName: (context) => const HomePage(),
   };
