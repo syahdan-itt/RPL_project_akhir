@@ -1,18 +1,18 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Alur UI dummy untuk meninjau rancangan 01-Authentication.
-class AuthUiPreviewPage extends StatefulWidget {
-  const AuthUiPreviewPage({super.key});
+/// Halaman UI autentikasi berdasarkan rancangan 01-Authentication.
+class AuthPages extends StatefulWidget {
+  const AuthPages({super.key});
 
-  static const routeName = '/preview/auth';
+  static const routeName = '/auth-pages';
 
   @override
-  State<AuthUiPreviewPage> createState() => _AuthUiPreviewPageState();
+  State<AuthPages> createState() => _AuthPagesState();
 }
 
 enum _Screen { login, register, consent, forgot }
 
-class _AuthUiPreviewPageState extends State<AuthUiPreviewPage> {
+class _AuthPagesState extends State<AuthPages> {
   static const _green = Color(0xFF195D3D);
   static const _background = Color(0xFFFAFAF6);
   static const _ink = Color(0xFF101A15);
@@ -87,7 +87,7 @@ class _AuthUiPreviewPageState extends State<AuthUiPreviewPage> {
       const SizedBox(height: 12),
       _button(
         'Masuk',
-        () => _message('Preview UI: masuk menggunakan data dummy.'),
+        () => _message('UI dummy: masuk menggunakan data dummy.'),
       ),
       const SizedBox(height: 14),
       Center(
@@ -190,7 +190,7 @@ class _AuthUiPreviewPageState extends State<AuthUiPreviewPage> {
       _button(
         'Daftar sebagai Petani',
         _consent
-            ? () => _message('Preview UI: pendaftaran menggunakan data dummy.')
+            ? () => _message('UI dummy: pendaftaran menggunakan data dummy.')
             : null,
       ),
     ],
@@ -219,7 +219,7 @@ class _AuthUiPreviewPageState extends State<AuthUiPreviewPage> {
       const SizedBox(height: 18),
       _button(
         'Kirim Tautan Reset',
-        () => _message('Preview UI: tautan reset tidak dikirim.'),
+        () => _message('UI dummy: tautan reset tidak dikirim.'),
       ),
       const SizedBox(height: 16),
       Container(
