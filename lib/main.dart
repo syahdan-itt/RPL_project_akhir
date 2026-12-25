@@ -10,6 +10,7 @@ import 'features/home/presentation/pages/home_page.dart';
 import 'features/petani/presentation/pages/petani_pages.dart';
 import 'features/pemilik_lahan/presentation/pages/pemilik_lahan_pages.dart';
 import 'features/tengkulak/presentation/pages/tengkulak_pages.dart';
+import 'features/perangkat_desa/presentation/pages/desa_pages.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -73,9 +74,18 @@ class MyApp extends StatelessWidget {
     PetaniProfilePage.routeName: (context) => const PetaniProfilePage(),
     PetaniEditProfilePage.routeName: (context) => const PetaniEditProfilePage(),
     PemilikLahanListPage.routeName: (context) => const PemilikLahanListPage(),
-    PemilikLahanDetailPage.routeName: (context) => const PemilikLahanDetailPage(),
-    PemilikLahanEstimatePage.routeName: (context) => const PemilikLahanEstimatePage(),
-    TengkulakEstimateListPage.routeName: (context) => const TengkulakEstimateListPage(),
+    PemilikLahanDetailPage.routeName: (context) =>
+        const PemilikLahanDetailPage(),
+    PemilikLahanEstimatePage.routeName: (context) =>
+        const PemilikLahanEstimatePage(),
+    TengkulakEstimateListPage.routeName: (context) =>
+        const TengkulakEstimateListPage(),
+    DesaHomePage.routeName: (context) => const DesaHomePage(),
+    DesaKatamPage.routeName: (context) => const DesaKatamPage(),
+    DesaKatamEditPage.routeName: (context) => const DesaKatamEditPage(),
+    DesaAcuanPage.routeName: (context) => const DesaAcuanPage(),
+    DesaAcuanEditPage.routeName: (context) => const DesaAcuanEditPage(),
+    DesaProfilePage.routeName: (context) => const DesaProfilePage(),
   };
 
   @override
