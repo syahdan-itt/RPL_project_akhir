@@ -11,6 +11,7 @@ import 'features/petani/presentation/pages/petani_pages.dart';
 import 'features/pemilik_lahan/presentation/pages/pemilik_lahan_pages.dart';
 import 'features/tengkulak/presentation/pages/tengkulak_pages.dart';
 import 'features/perangkat_desa/presentation/pages/desa_pages.dart';
+import 'features/shared/presentation/pages/shared_pages.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -73,11 +74,16 @@ class MyApp extends StatelessWidget {
         const PetaniNotificationsPage(),
     PetaniProfilePage.routeName: (context) => const PetaniProfilePage(),
     PetaniEditProfilePage.routeName: (context) => const PetaniEditProfilePage(),
+    SharedEstimateDetailPage.routeName: (context) =>
+        const SharedEstimateDetailPage(),
+    SharedChangePasswordPage.routeName: (context) =>
+        const SharedChangePasswordPage(),
+    SharedPrivacyPage.routeName: (context) => const SharedPrivacyPage(),
     PemilikLahanListPage.routeName: (context) => const PemilikLahanListPage(),
     PemilikLahanDetailPage.routeName: (context) =>
         const PemilikLahanDetailPage(),
     PemilikLahanEstimatePage.routeName: (context) =>
-        const PemilikLahanEstimatePage(),
+        const SharedEstimateDetailPage(),
     TengkulakEstimateListPage.routeName: (context) =>
         const TengkulakEstimateListPage(),
     DesaHomePage.routeName: (context) => const DesaHomePage(),
