@@ -19,16 +19,18 @@ planting_schedules, schedule_histories dan harvests. Gunakan data contoh untuk k
 
 ## Kriteria penerimaan
 
-- [ ] Tampilkan status draft, active, rescheduled, cancelled dan harvested dengan label Bahasa Indonesia. Pisahkan tanggal semai, tanam, estimasi dan realisasi.
+- [x] Tampilkan status draft, active, rescheduled, cancelled dan harvested dengan label Bahasa Indonesia. Pisahkan tanggal semai, tanam, estimasi dan realisasi.
 - [ ] Tawarkan aktivasi atau pembatalan untuk draf tersimpan. Jurnal, ubah tanggal, pembatalan dan panen tersedia pada siklus aktif atau disesuaikan.
 - [ ] Tampilkan riwayat perubahan beserta alasan dan tanggal. Siklus dibatalkan atau panen hanya dapat dibaca. Siklus baru memakai jadwal baru.
 - [ ] Uji tombol pada kelima status dan akses langsung lewat rute. Aksi yang tidak sah tetap tertutup saat pengguna kembali ke layar lama.
 
 ## Bukti pengerjaan
 
-- Perubahan Flutter dan berkas terkait
-- Perintah uji dan hasil aktual
-- Hasil uji integrasi atau bukti layar dengan data sintetis
-- Hambatan atau kontrak yang masih ditunggu
+- lib/features/petani/presentation/pages/plan.dart — Daftar dan detail membaca planting_schedules, harvests serta schedule_histories. Filter lima status dan tautan jurnal memakai ID.
+- Dart format selesai. flutter test --no-pub lulus (5 tes termasuk test/plan_test.dart). flutter analyze --no-pub mengembalikan satu info bawaan di desa_pages.dart baris 406. Perbaikan berada di PR #6.
+- Matriks aksi lima status.
+- GET anonim ke planting_schedules ditolak dengan HTTP 401. Uji akun terautentikasi belum dijalankan.
+- [Contoh UI kelompok](../../docs/ui/planting-schedule.png) — Render widget 390 × 844 dari salinan gabungan lokal memakai data sintetis dan Segoe UI. Font Plus Jakarta Sans belum tersedia. Kesesuaian penuh pada perangkat belum diverifikasi.
+- Aktivasi dan pembatalan draf belum didukung. Tombol FE-13–15 dinonaktifkan sampai integrasi. Perlu uji rute langsung dan status berubah.
 
-Ikuti [panduan Kanban](../README.md). Status mengikuti lokasi berkas. Pertahankan nama berkas saat dipindah.
+Ikuti [panduan Kanban](../README.md).

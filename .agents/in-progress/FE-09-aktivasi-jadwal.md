@@ -20,15 +20,17 @@ Layanan transaksi jadwal masih dirancang. Gunakan kontrak yang sudah disepakati 
 ## Kriteria penerimaan
 
 - [ ] Keluar tanpa menyimpan tidak membuat baris. Draf lengkap yang disimpan belum mengaktifkan pengingat.
-- [ ] Setelah konfirmasi, kirim hanya satu permintaan. Cegah ketukan berulang selama proses.
+- [x] Setelah konfirmasi, kirim hanya satu permintaan. Cegah ketukan berulang selama proses.
 - [ ] Tampilkan status aktif hanya setelah konfirmasi server. Saat gagal atau acuan berubah, pertahankan isian dan izinkan muat ulang.
 - [ ] Uji kembali tanpa simpan, draf tersimpan, ketuk ganda dan respons gagal. Periksa bahwa kegagalan tidak menampilkan siklus aktif.
 
 ## Bukti pengerjaan
 
-- Perubahan Flutter dan berkas terkait
-- Perintah uji dan hasil aktual
-- Hasil uji integrasi atau bukti layar dengan data sintetis
-- Hambatan atau kontrak yang masih ditunggu
+- lib/features/petani/presentation/pages/plan.dart — Konfirmasi mengirim satu RPC plan_schedule dengan p_confirm=true. Detail dimuat melalui ID balasan.
+- Dart format selesai. flutter test --no-pub lulus (5 tes termasuk test/plan_test.dart). flutter analyze --no-pub mengembalikan satu info bawaan di desa_pages.dart baris 406. Perbaikan berada di PR #6.
+- Widget dengan respons tanpa ID menahan navigasi dan mengirim satu permintaan saat diketuk dua kali.
+- GET anonim ke planting_schedules ditolak dengan HTTP 401. Uji akun terautentikasi belum dijalankan.
+- [Contoh UI kelompok](../../docs/ui/planting-schedule.png) — Render widget 390 × 844 dari salinan gabungan lokal memakai data sintetis dan Segoe UI. Font Plus Jakarta Sans belum tersedia. Kesesuaian penuh pada perangkat belum diverifikasi.
+- RPC hanya mendukung pratinjau dan aktivasi. Draf persisten tidak tersedia. Tidak ada penulisan lintas tabel dari klien.
 
-Ikuti [panduan Kanban](../README.md). Status mengikuti lokasi berkas. Pertahankan nama berkas saat dipindah.
+Ikuti [panduan Kanban](../README.md).

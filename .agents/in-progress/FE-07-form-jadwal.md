@@ -20,15 +20,17 @@ Butuh data uji Katam terverifikasi dan versi acuan varietas terverifikasi yang t
 ## Kriteria penerimaan
 
 - [ ] Tampilkan kecamatan, luas, pilihan varietas dan rentang Katam yang sesuai. Jika belum tersedia, jelaskan alasannya dan tunda pembuatan jadwal.
-- [ ] Untuk HSS, tampilkan dan wajibkan tanggal semai yang tidak melewati tanggal tanam. Untuk HST, gunakan tanggal tanam sebagai dasar.
+- [x] Untuk HSS, tampilkan dan wajibkan tanggal semai yang tidak melewati tanggal tanam. Untuk HST, gunakan tanggal tanam sebagai dasar.
 - [ ] Saat lahan atau varietas berganti, periksa ulang acuan serta tanggal dan hapus hasil pratinjau lama. Lanjutkan hanya dari isian yang sah.
 - [ ] Ganti HST ke HSS tanpa tanggal semai. Pastikan pratinjau tertahan. Ganti kecamatan dan pastikan pedoman lama tidak dipakai.
 
 ## Bukti pengerjaan
 
-- Perubahan Flutter dan berkas terkait
-- Perintah uji dan hasil aktual
-- Hasil uji integrasi atau bukti layar dengan data sintetis
-- Hambatan atau kontrak yang masih ditunggu
+- lib/features/petani/presentation/pages/plan.dart — Form memilih lahan, Katam padi sesuai kecamatan dan versi terverifikasi dengan tahap pemupukan. Pergantian pilihan menghapus tanggal.
+- Dart format selesai. flutter test --no-pub lulus (5 tes termasuk test/plan_test.dart). flutter analyze --no-pub mengembalikan satu info bawaan di desa_pages.dart baris 406. Perbaikan berada di PR #6.
+- Lahan kosong, HSS tanpa semai dan tanggal semai terlambat.
+- GET anonim ke planting_schedules ditolak dengan HTTP 401. Uji akun terautentikasi belum dijalankan.
+- [Contoh UI kelompok](../../docs/ui/planting-schedule.png) — Render widget 390 × 844 dari salinan gabungan lokal memakai data sintetis dan Segoe UI. Font Plus Jakarta Sans belum tersedia. Kesesuaian penuh pada perangkat belum diverifikasi.
+- Peralihan antarwilayah dengan data terverifikasi belum diuji.
 
-Ikuti [panduan Kanban](../README.md). Status mengikuti lokasi berkas. Pertahankan nama berkas saat dipindah.
+Ikuti [panduan Kanban](../README.md).
