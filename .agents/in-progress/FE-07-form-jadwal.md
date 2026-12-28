@@ -10,8 +10,8 @@
 | Rujukan | §1.3, §4.2.1, §6.1, diagram 04 dan 10 |
 | Dependensi integrasi Flutter | FE-03 |
 | Usulan branch baru | `feat/fe-07-form-jadwal` |
-| PIC GitHub | Belum ditugaskan |
-| Branch aktif | Belum ditetapkan |
+| PIC GitHub | @syahdan-itt |
+| Branch aktif | feature/planting-schedule |
 
 ## Kontrak data dan batas tugas
 

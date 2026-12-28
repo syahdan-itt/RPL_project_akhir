@@ -10,8 +10,8 @@
 | Rujukan | §4.2.1, §4.3, diagram 04, 09 dan 20 |
 | Dependensi integrasi Flutter | FE-08 |
 | Usulan branch baru | `feat/fe-09-aktivasi-jadwal` |
-| PIC GitHub | Belum ditugaskan |
-| Branch aktif | Belum ditetapkan |
+| PIC GitHub | @syahdan-itt |
+| Branch aktif | feature/planting-schedule |
 
 ## Kontrak data dan batas tugas
 
