@@ -19,16 +19,18 @@ fertilization_stages pada versi acuan terpilih. Satu tahap memuat satu hari, jen
 
 ## Kriteria penerimaan
 
-- [ ] Sediakan nomor tahap positif dan unik, hari sejak tanam mulai 0, jenis pupuk serta dosis positif dalam kg/ha.
-- [ ] Tampilkan kesalahan di dekat isian. Pertahankan masukan valid ketika tahap lain bermasalah.
-- [ ] Ikat tahap ke versi yang benar. Jangan mengubah contoh rentang hari atau pengamatan warna daun menjadi jadwal otomatis.
+- [x] Sediakan nomor tahap positif dan unik, hari sejak tanam mulai 0, jenis pupuk serta dosis positif dalam kg/ha.
+- [x] Tampilkan kesalahan di dekat isian. Pertahankan masukan valid ketika tahap lain bermasalah.
+- [x] Ikat tahap ke versi yang benar. Jangan mengubah contoh rentang hari atau pengamatan warna daun menjadi jadwal otomatis.
 - [ ] Masukkan nomor ganda, hari negatif dan dosis nol. Simpan contoh hari ke-7 dengan 50 kg/ha, lalu buka kembali.
 
 ## Bukti pengerjaan
 
-- Perubahan Flutter dan berkas terkait
-- Perintah uji dan hasil aktual
-- Hasil uji integrasi atau bukti layar dengan data sintetis
-- Hambatan atau kontrak yang masih ditunggu
+- lib/features/perangkat_desa/presentation/pages/guide.dart — Tahap ditautkan ke variety_guideline_id pada versi belum terbit. Daftar dimuat ulang setelah penyimpanan.
+- Dart format selesai. flutter test --no-pub lulus (3 tes termasuk test/guide_test.dart). flutter analyze --no-pub bersih.
+- Nomor ganda, hari negatif, dosis nol, hari 7, dosis 50 dan retensi jenis pupuk pada kesalahan.
+- GET anonim ke katam_guidelines, variety_guidelines, fertilization_stages ditolak dengan HTTP 401. Uji akun terautentikasi belum dijalankan.
+- [Contoh UI kelompok](../../docs/ui/agricultural-guidelines.png) — Render widget 390 × 844 dari salinan gabungan lokal memakai data sintetis dan Segoe UI. Font Plus Jakarta Sans belum tersedia. Kesesuaian penuh pada perangkat belum diverifikasi.
+- Simpan dan buka kembali tahap di Supabase belum diuji.
 
-Ikuti [panduan Kanban](../README.md). Status mengikuti lokasi berkas. Pertahankan nama berkas saat dipindah.
+Ikuti [panduan Kanban](../README.md).

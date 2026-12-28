@@ -19,16 +19,18 @@ rice_varieties dan variety_guidelines. Pisahkan referensi publikasi dari pedoman
 
 ## Kriteria penerimaan
 
-- [ ] Tampilkan varietas, umur dalam hari, versi dan pilihan Sejak semai (HSS) atau Sejak tanam (HST). Umur harus positif.
+- [x] Tampilkan varietas, umur dalam hari, versi dan pilihan Sejak semai (HSS) atau Sejak tanam (HST). Umur harus positif.
 - [ ] Tampilkan status verifikasi dan arsip. Untuk perubahan pada acuan terpakai, buat versi baru dan pertahankan versi lama.
 - [ ] Tampilkan penolakan versi ganda dari layanan. Pedoman baru tidak otomatis mengganti acuan pada siklus lama.
 - [ ] Ubah basis pada acuan terverifikasi. Pastikan versi lama tetap dapat ditampilkan pada jadwal sebelumnya.
 
 ## Bukti pengerjaan
 
-- Perubahan Flutter dan berkas terkait
-- Perintah uji dan hasil aktual
-- Hasil uji integrasi atau bukti layar dengan data sintetis
-- Hambatan atau kontrak yang masih ditunggu
+- lib/features/perangkat_desa/presentation/pages/guide.dart — Form memisahkan rice_varieties dari variety_guidelines. Versi baru memakai INSERT, menampilkan HSS/HST, status dan arsip. Kesalahan 23505 ditangani.
+- Dart format selesai. flutter test --no-pub lulus (3 tes termasuk test/guide_test.dart). flutter analyze --no-pub bersih.
+- Validasi umur nol.
+- GET anonim ke katam_guidelines, variety_guidelines, fertilization_stages ditolak dengan HTTP 401. Uji akun terautentikasi belum dijalankan.
+- [Contoh UI kelompok](../../docs/ui/agricultural-guidelines.png) — Render widget 390 × 844 dari salinan gabungan lokal memakai data sintetis dan Segoe UI. Font Plus Jakarta Sans belum tersedia. Kesesuaian penuh pada perangkat belum diverifikasi.
+- Belum ada bukti penolakan versi ganda dan pembacaan siklus lama di server.
 
-Ikuti [panduan Kanban](../README.md). Status mengikuti lokasi berkas. Pertahankan nama berkas saat dipindah.
+Ikuti [panduan Kanban](../README.md).
