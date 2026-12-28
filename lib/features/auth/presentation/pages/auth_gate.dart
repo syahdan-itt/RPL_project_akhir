@@ -57,15 +57,23 @@ Future<String?> activeRole(SupabaseClient db, String uid) async {
 }
 
 class AuthGate extends StatefulWidget {
-  const AuthGate({super.key, required this.routes, required this.theme});
+  const AuthGate({
+    super.key,
+    required this.routes,
+    required this.theme,
+    this.client,
+    this.resolveRole = activeRole,
+  });
   final Map<String, WidgetBuilder> routes;
   final ThemeData theme;
+  final SupabaseClient? client;
+  final Future<String?> Function(SupabaseClient, String) resolveRole;
   @override
   State<AuthGate> createState() => _AuthGateState();
 }
 
 class _AuthGateState extends State<AuthGate> {
-  final db = Supabase.instance.client;
+  late final db = widget.client ?? Supabase.instance.client;
   late final events = db.auth.onAuthStateChange;
   Future<String?>? lookup;
   String? token;
@@ -104,7 +112,7 @@ class _AuthGateState extends State<AuthGate> {
             },
           );
         }
-        lookup = activeRole(db, session.user.id);
+        lookup = widget.resolveRole(db, session.user.id);
       }
       return FutureBuilder<String?>(
         future: lookup,
@@ -141,7 +149,10 @@ class _AuthGateState extends State<AuthGate> {
                                 ),
                                 TextButton(
                                   onPressed: () => setState(() {
-                                    lookup = activeRole(db, session.user.id);
+                                    lookup = widget.resolveRole(
+                                      db,
+                                      session.user.id,
+                                    );
                                   }),
                                   child: const Text('Periksa lagi'),
                                 ),
@@ -159,9 +170,12 @@ class _AuthGateState extends State<AuthGate> {
                       bottom: false,
                       child: Material(
                         type: MaterialType.circle,
+                        color: Colors.white,
                         child: IconButton(
-                          tooltip: 'Keluar',
-                          icon: const Icon(Icons.logout),
+                          icon: const Icon(
+                            Icons.logout,
+                            semanticLabel: 'Keluar',
+                          ),
                           onPressed: () async {
                             try {
                               await db.auth.signOut(scope: SignOutScope.local);
