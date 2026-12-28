@@ -19,16 +19,18 @@ PostgREST PATCH activities. Periksa jumlah baris yang benar-benar berubah.
 
 ## Kriteria penerimaan
 
-- [ ] Petakan Belum ke not_started, Selesai ke done dan Ditunda ke postponed. Sertakan journal_note.
-- [ ] Minta konfirmasi untuk Selesai. Isi completed_at hanya untuk done dan kosongkan untuk status lain.
-- [ ] Hanya respons satu baris target yang boleh ditampilkan sebagai sukses. Jika ditolak atau nol baris, simpan isian di layar dan tawarkan coba lagi.
+- [x] Petakan Belum ke not_started, Selesai ke done dan Ditunda ke postponed. Sertakan journal_note.
+- [x] Minta konfirmasi untuk Selesai. Isi completed_at hanya untuk done dan kosongkan untuk status lain.
+- [x] Hanya respons satu baris target yang boleh ditampilkan sebagai sukses. Jika ditolak atau nol baris, simpan isian di layar dan tawarkan coba lagi.
 - [ ] Uji batal konfirmasi, done ke postponed, catatan kosong dan PATCH nol baris. Periksa waktu selesai dan pesan yang tampil.
 
 ## Bukti pengerjaan
 
-- Perubahan Flutter dan berkas terkait
-- Perintah uji dan hasil aktual
-- Hasil uji integrasi atau bukti layar dengan data sintetis
-- Hambatan atau kontrak yang masih ditunggu
+- lib/features/petani/presentation/pages/journal.dart — PATCH activities membatasi ID kegiatan dan jadwal. Sukses mensyaratkan satu baris target. Pengguna dapat mencoba lagi tanpa mengetik ulang.
+- Dart format selesai. flutter test --no-pub lulus (4 tes termasuk test/journal_test.dart). flutter analyze --no-pub mengembalikan satu info bawaan di desa_pages.dart baris 406. Perbaikan berada di PR #6.
+- Konfirmasi dibatalkan, done menjadi postponed, waktu selesai, catatan kosong dan hasil gagal setara nol baris.
+- GET anonim ke activities ditolak dengan HTTP 401. Uji akun terautentikasi belum dijalankan.
+- [Contoh UI kelompok](../../docs/ui/daily-journal.png) — Render widget 390 × 844 dari salinan gabungan lokal memakai data sintetis dan Segoe UI. Font Plus Jakarta Sans belum tersedia. Kesesuaian penuh pada perangkat belum diverifikasi.
+- Belum diuji dengan PATCH nyata dan penolakan RLS.
 
-Ikuti [panduan Kanban](../README.md). Status mengikuti lokasi berkas. Pertahankan nama berkas saat dipindah.
+Ikuti [panduan Kanban](../README.md).
