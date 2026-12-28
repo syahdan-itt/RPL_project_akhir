@@ -10,8 +10,8 @@
 | Rujukan | §2.3, §3.1.3, diagram 18, DBML lands |
 | Dependensi integrasi Flutter | FE-01 |
 | Usulan branch baru | `feat/fe-03-lahan` |
-| PIC GitHub | Belum ditugaskan |
-| Branch aktif | Belum ditetapkan |
+| PIC GitHub | @syahdan-itt |
+| Branch aktif | feature/land-management |
 
 ## Kontrak data dan batas tugas
 
