@@ -10,8 +10,8 @@
 | Rujukan | §2.3.2, §3.1.2, §6.2, diagram 14 |
 | Dependensi integrasi Flutter | FE-05 |
 | Usulan branch baru | `feat/fe-06-pemupukan` |
-| PIC GitHub | Belum ditugaskan |
-| Branch aktif | Belum ditetapkan |
+| PIC GitHub | @syahdan-itt |
+| Branch aktif | feature/agricultural-guidelines |
 
 ## Kontrak data dan batas tugas
 
