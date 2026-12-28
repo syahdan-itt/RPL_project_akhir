@@ -10,8 +10,8 @@
 | Rujukan | §4.1.2, §5.3, diagram 07 dan 20 |
 | Dependensi integrasi Flutter | FE-11 |
 | Usulan branch baru | `feat/fe-12-isi-jurnal` |
-| PIC GitHub | Belum ditugaskan |
-| Branch aktif | Belum ditetapkan |
+| PIC GitHub | @syahdan-itt |
+| Branch aktif | feature/daily-journal |
 
 ## Kontrak data dan batas tugas
 
