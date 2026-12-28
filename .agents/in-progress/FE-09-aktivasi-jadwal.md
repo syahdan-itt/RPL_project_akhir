@@ -28,8 +28,8 @@ Layanan transaksi jadwal masih dirancang. Gunakan kontrak yang sudah disepakati 
 
 - lib/features/petani/presentation/pages/plan.dart — Konfirmasi mengirim satu RPC plan_schedule dengan p_confirm=true. Detail dimuat melalui ID balasan.
 - Dart format selesai. flutter test --no-pub lulus (5 tes termasuk test/plan_test.dart). flutter analyze --no-pub mengembalikan satu info bawaan di desa_pages.dart baris 406. Perbaikan berada di PR #6.
-- Widget dengan respons tanpa ID menahan navigasi dan mengirim satu permintaan saat diketuk dua kali.
-- GET anonim ke planting_schedules ditolak dengan HTTP 401. Uji akun terautentikasi belum dijalankan.
+- Widget dengan respons tanpa ID menahan navigasi dan mengirim satu permintaan saat diketuk dua kali. SQL memastikan konfirmasi menghasilkan jadwal aktif, estimasi, riwayat dan kegiatan.
+- GET anonim ke planting_schedules ditolak dengan HTTP 401. SQL RLS diuji sebagai authenticated dengan identitas akun contoh dalam transaksi ROLLBACK. Login nyata melalui aplikasi belum diuji.
 - [Contoh UI kelompok](../../docs/ui/planting-schedule.png) — Render widget 390 × 844 dari salinan gabungan lokal memakai data sintetis dan Segoe UI. Font Plus Jakarta Sans belum tersedia. Kesesuaian penuh pada perangkat belum diverifikasi.
 - RPC hanya mendukung pratinjau dan aktivasi. Draf persisten tidak tersedia. Tidak ada penulisan lintas tabel dari klien.
 

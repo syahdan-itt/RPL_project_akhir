@@ -28,8 +28,8 @@ planting_schedules, schedule_histories dan harvests. Gunakan data contoh untuk k
 
 - lib/features/petani/presentation/pages/plan.dart — Daftar dan detail membaca planting_schedules, harvests serta schedule_histories. Filter lima status dan tautan jurnal memakai ID.
 - Dart format selesai. flutter test --no-pub lulus (5 tes termasuk test/plan_test.dart). flutter analyze --no-pub mengembalikan satu info bawaan di desa_pages.dart baris 406. Perbaikan berada di PR #6.
-- Matriks aksi lima status.
-- GET anonim ke planting_schedules ditolak dengan HTTP 401. Uji akun terautentikasi belum dijalankan.
+- Matriks aksi lima status. Hasil RPC terkonfirmasi memiliki baris harvests dan schedule_histories.
+- GET anonim ke planting_schedules ditolak dengan HTTP 401. SQL RLS diuji sebagai authenticated dengan identitas akun contoh dalam transaksi ROLLBACK. Login nyata melalui aplikasi belum diuji.
 - [Contoh UI kelompok](../../docs/ui/planting-schedule.png) — Render widget 390 × 844 dari salinan gabungan lokal memakai data sintetis dan Segoe UI. Font Plus Jakarta Sans belum tersedia. Kesesuaian penuh pada perangkat belum diverifikasi.
 - Aktivasi dan pembatalan draf belum didukung. Tombol FE-13–15 dinonaktifkan sampai integrasi. Perlu uji rute langsung dan status berubah.
 
