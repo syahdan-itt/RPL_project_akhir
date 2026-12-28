@@ -10,8 +10,8 @@
 | Rujukan | §1.3, §4.1.3, §5.3, diagram 08 |
 | Dependensi integrasi Flutter | FE-01 |
 | Usulan branch baru | `feat/fe-02-registrasi` |
-| PIC GitHub | Belum ditugaskan |
-| Branch aktif | Belum ditetapkan |
+| PIC GitHub | @syahdan-itt |
+| Branch aktif | feature/authentication |
 
 ## Kontrak data dan batas tugas
 
