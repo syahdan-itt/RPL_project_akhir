@@ -4,9 +4,6 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'core/theme/app_theme.dart';
 import 'features/auth/presentation/pages/auth_gate.dart';
-import 'features/auth/presentation/pages/auth_pages.dart';
-import 'features/auth/presentation/pages/login_page.dart';
-import 'features/home/presentation/pages/home_page.dart';
 import 'features/petani/presentation/pages/petani_pages.dart';
 import 'features/pemilik_lahan/presentation/pages/pemilik_lahan_pages.dart';
 import 'features/tengkulak/presentation/pages/tengkulak_pages.dart';
@@ -41,13 +38,7 @@ Future<void> main() async {
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
-  static const String initialRoute = AuthGate.routeName;
-
   static final Map<String, WidgetBuilder> routes = {
-    AuthGate.routeName: (context) => const AuthGate(),
-    AuthPages.routeName: (context) => const AuthPages(),
-    LoginPage.routeName: (context) => const LoginPage(),
-    HomePage.routeName: (context) => const HomePage(),
     PetaniHomePage.routeName: (context) => const PetaniHomePage(),
     PetaniLandListPage.routeName: (context) => const PetaniLandListPage(),
     PetaniAddLandPage.routeName: (context) => const PetaniAddLandPage(),
@@ -96,11 +87,6 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'RPL Flutter',
-      theme: AppTheme.light,
-      initialRoute: initialRoute,
-      routes: routes,
-    );
+    return AuthGate(routes: routes, theme: AppTheme.light);
   }
 }

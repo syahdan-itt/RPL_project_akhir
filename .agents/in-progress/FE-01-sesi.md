@@ -26,9 +26,11 @@ Supabase Auth dan profil aplikasi. Relasi profil tersedia, login Flutter belum t
 
 ## Bukti pengerjaan
 
-- Perubahan Flutter dan berkas terkait
-- Perintah uji dan hasil aktual
-- Hasil uji integrasi atau bukti layar dengan data sintetis
-- Hambatan atau kontrak yang masih ditunggu
+- lib/features/auth/presentation/pages/auth_gate.dart dan auth_pages.dart — AuthGate membaca profiles, user_roles, roles dan profil khusus. Rute privat mengikuti peran. Pergantian sesi membangun ulang navigator.
+- Dart format selesai. flutter test --no-pub lulus (2 tes termasuk test/widget_test.dart). flutter analyze --no-pub mengembalikan satu info bawaan di desa_pages.dart baris 406. Perbaikan berada di PR #6.
+- Pemetaan empat peran dan penolakan peran kosong.
+- GET anonim ke profiles, user_roles, data_consents ditolak dengan HTTP 401. Uji akun terautentikasi belum dijalankan.
+- [Contoh UI kelompok](../../docs/ui/authentication.png) — Render widget 390 × 844 dari salinan gabungan lokal memakai data sintetis dan Segoe UI. Font Plus Jakarta Sans belum tersedia. Kesesuaian penuh pada perangkat belum diverifikasi.
+- Pemulihan sesi, kedaluwarsa, logout dan tombol Kembali perlu diuji dengan akun nyata.
 
-Ikuti [panduan Kanban](../README.md). Status mengikuti lokasi berkas. Pertahankan nama berkas saat dipindah.
+Ikuti [panduan Kanban](../README.md).

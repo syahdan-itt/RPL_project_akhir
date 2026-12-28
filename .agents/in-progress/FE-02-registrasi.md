@@ -19,16 +19,18 @@ Supabase Auth dan layanan aktivasi tepercaya. Pencatatan lengkap peran, profil d
 
 ## Kriteria penerimaan
 
-- [ ] Sediakan pendaftaran mandiri hanya untuk petani. Tampilkan tujuan dan versi kebijakan sebelum meminta persetujuan eksplisit.
+- [x] Sediakan pendaftaran mandiri hanya untuk petani. Tampilkan tujuan dan versi kebijakan sebelum meminta persetujuan eksplisit.
 - [ ] Jika ditolak, hentikan alur sebelum membuat akun. Jika setuju, kirim satu permintaan dan tampilkan langkah verifikasi.
 - [ ] Setelah verifikasi, tunggu layanan mengonfirmasi profil petani, satu peran dan satu persetujuan aktif. Tampilkan cara melanjutkan bila aktivasi tertunda.
 - [ ] Uji tolak, setuju, ketuk dua kali dan kegagalan aktivasi. Pastikan penolakan tidak memanggil registrasi dan kegagalan tidak membuka beranda.
 
 ## Bukti pengerjaan
 
-- Perubahan Flutter dan berkas terkait
-- Perintah uji dan hasil aktual
-- Hasil uji integrasi atau bukti layar dengan data sintetis
-- Hambatan atau kontrak yang masih ditunggu
+- lib/features/auth/presentation/pages/auth_gate.dart dan auth_pages.dart — AuthPages meminta persetujuan G2-v2 sebelum Auth signUp. Trigger provision menentukan peran dan data_consents. Akses petani menunggu profil serta satu persetujuan aktif.
+- Dart format selesai. flutter test --no-pub lulus (2 tes termasuk test/widget_test.dart). flutter analyze --no-pub mengembalikan satu info bawaan di desa_pages.dart baris 406. Perbaikan berada di PR #6.
+- Penolakan tanpa panggilan, ketukan ganda dan respons gagal memakai FakeAuth.
+- GET anonim ke profiles, user_roles, data_consents ditolak dengan HTTP 401. Uji akun terautentikasi belum dijalankan.
+- [Contoh UI kelompok](../../docs/ui/authentication.png) — Render widget 390 × 844 dari salinan gabungan lokal memakai data sintetis dan Segoe UI. Font Plus Jakarta Sans belum tersedia. Kesesuaian penuh pada perangkat belum diverifikasi.
+- Verifikasi email dan aktivasi penuh belum diuji.
 
-Ikuti [panduan Kanban](../README.md). Status mengikuti lokasi berkas. Pertahankan nama berkas saat dipindah.
+Ikuti [panduan Kanban](../README.md).
