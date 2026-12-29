@@ -6,6 +6,8 @@ export 'schedule_cancel_page.dart';
 export 'harvest_page.dart';
 export 'grant_access_page.dart';
 export 'manage_access_page.dart';
+export 'notifications_page.dart';
+import 'notifications_page.dart';
 import 'manage_access_page.dart';
 import 'harvest_page.dart';
 import 'schedule_change_page.dart';
@@ -465,123 +467,6 @@ Widget _outlineButton(String label, VoidCallback onPressed) => SizedBox(
     child: Text(label, style: const TextStyle(fontWeight: FontWeight.w600)),
   ),
 );
-
-class _Notice {
-  _Notice(
-    this.title,
-    this.subtitle,
-    this.time,
-    this.route, {
-    this.isNew = false,
-  });
-  final String title;
-  final String subtitle;
-  final String time;
-  final String route;
-  bool isNew;
-}
-
-final _notices = ValueNotifier<List<_Notice>>([
-  _Notice(
-    'Pengingat Penyiangan Gulma',
-    'Lahan Blok A · Dijadwalkan 15 Desember 2026',
-    '14 Desember 2026 · 07.00',
-    PetaniJournalPage.routeName,
-    isNew: true,
-  ),
-  _Notice(
-    'Tanggal Tanam Diubah',
-    'Lahan Blok B · Dari 15 Jan ke 20 Jan 2027',
-    '12 Desember 2026 · 09.15',
-    PetaniScheduleListPage.routeName,
-  ),
-]);
-
-class PetaniNotificationsPage extends StatelessWidget {
-  const PetaniNotificationsPage({super.key});
-  static const routeName = '/petani/notifikasi';
-
-  @override
-  Widget build(BuildContext context) => Scaffold(
-    backgroundColor: _background,
-    body: SafeArea(
-      child: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 480),
-          child: ValueListenableBuilder<List<_Notice>>(
-            valueListenable: _notices,
-            builder: (context, notices, _) => ListView(
-              padding: const EdgeInsets.all(20),
-              children: [
-                _pageHeader(context, 'Notifikasi'),
-                const SizedBox(height: 26),
-                if (notices.isEmpty)
-                  _card(child: const Text('Belum ada notifikasi.')),
-                for (final notice in notices) ...[
-                  _card(
-                    child: InkWell(
-                      onTap: () {
-                        notice.isNew = false;
-                        _notices.value = [..._notices.value];
-                        Navigator.pushNamed(context, notice.route);
-                      },
-                      child: Row(
-                        children: [
-                          const _IconTile(Icons.calendar_today_outlined),
-                          const SizedBox(width: 14),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Row(
-                                  children: [
-                                    Expanded(
-                                      child: Text(
-                                        notice.title,
-                                        style: const TextStyle(
-                                          fontWeight: FontWeight.w700,
-                                          fontSize: 17,
-                                        ),
-                                      ),
-                                    ),
-                                    if (notice.isNew)
-                                      const Chip(
-                                        label: Text('Baru'),
-                                        backgroundColor: _pale,
-                                      ),
-                                  ],
-                                ),
-                                const SizedBox(height: 6),
-                                Text(
-                                  notice.subtitle,
-                                  style: const TextStyle(color: _muted),
-                                ),
-                                const SizedBox(height: 6),
-                                Text(
-                                  notice.time,
-                                  style: const TextStyle(
-                                    color: _muted,
-                                    fontSize: 12,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                          const Icon(Icons.chevron_right),
-                        ],
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 14),
-                ],
-              ],
-            ),
-          ),
-        ),
-      ),
-    ),
-  );
-}
 
 class _Profile {
   const _Profile(this.name, this.email, this.phone, this.address);

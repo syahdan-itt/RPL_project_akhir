@@ -187,6 +187,93 @@ class FeatureRepository {
     );
     return deletionResult(result.status, result.data);
   }
+
+  Future<List<JsonMap>> notifications() async => await client
+      .from('notifications')
+      .select(
+        'id,title,message,event_type,schedule_id,reminder_id,created_at,read_at,reminders(activity_id,remind_at,sent_at)',
+      )
+      .eq('user_id', userId)
+      .order('created_at', ascending: false);
+
+  Future<void> markNotificationRead(String id) async {
+    final uid = userId;
+    final updated = await client
+        .from('notifications')
+        .update({'read_at': DateTime.now().toUtc().toIso8601String()})
+        .eq('id', id)
+        .eq('user_id', uid)
+        .isFilter('read_at', null)
+        .select('id');
+    if (updated.isEmpty) {
+      final current = await client
+          .from('notifications')
+          .select('read_at')
+          .eq('id', id)
+          .eq('user_id', uid)
+          .single();
+      if (current['read_at'] == null) {
+        throw StateError('Belum terbaca');
+      }
+    }
+  }
+
+  Future<NoticeDestination?> notificationDestination(JsonMap notice) async {
+    userId;
+    if (notice['event_type'] == 'access_changed') {
+      return const NoticeDestination('/petani/berbagi-data', null);
+    }
+    final reminder = notice['reminders'];
+    if (reminder is Map && reminder['activity_id'] != null) {
+      final activity = await client
+          .from('activities')
+          .select('id,schedule_id,planting_schedules!inner(status)')
+          .eq('id', reminder['activity_id'])
+          .maybeSingle();
+      if (activity == null) {
+        return null;
+      }
+      if ([
+        'active',
+        'rescheduled',
+      ].contains(activity['planting_schedules']['status'])) {
+        return NoticeDestination('/petani/detail-kegiatan', (
+          schedule: activity['schedule_id'] as String,
+          id: activity['id'] as String,
+        ));
+      }
+      return NoticeDestination(
+        '/petani/detail-jadwal',
+        activity['schedule_id'],
+      );
+    }
+    if (notice['schedule_id'] == null) {
+      return null;
+    }
+    final schedule = await client
+        .from('planting_schedules')
+        .select('id')
+        .eq('id', notice['schedule_id'])
+        .maybeSingle();
+    return schedule == null
+        ? null
+        : NoticeDestination('/petani/detail-jadwal', schedule['id']);
+  }
+}
+
+class NoticeDestination {
+  const NoticeDestination(this.route, this.arguments);
+  final String route;
+  final Object? arguments;
+}
+
+bool? reminderWithinTarget(Object? remindAt, Object? sentAt) {
+  final remind = DateTime.tryParse(remindAt?.toString() ?? '');
+  final sent = DateTime.tryParse(sentAt?.toString() ?? '');
+  if (remind == null || sent == null) {
+    return null;
+  }
+  return sent.difference(remind).inMilliseconds.abs() <= 60000;
 }
 
 enum AccountDeletionResult { accepted, deleted }

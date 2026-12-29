@@ -8,6 +8,7 @@ enum PrivacyStatus { active, withdrawn, deleted }
 abstract final class FeatureAccess {
   static final status = ValueNotifier(PrivacyStatus.active);
   static final refresh = ValueNotifier(0);
+  static final notificationArrivals = <String, DateTime>{};
   static void invalidate() => refresh.value++;
   static void suspend(PrivacyStatus value) {
     status.value = value;
