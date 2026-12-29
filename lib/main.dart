@@ -76,7 +76,7 @@ class MyApp extends StatelessWidget {
     PemilikLahanDetailPage.routeName: (context) =>
         const PemilikLahanDetailPage(),
     PemilikLahanEstimatePage.routeName: (context) =>
-        const SharedEstimateDetailPage(),
+        const PemilikLahanEstimatePage(),
     TengkulakEstimateListPage.routeName: (context) =>
         const TengkulakEstimateListPage(),
     DesaHomePage.routeName: (context) => const DesaHomePage(),

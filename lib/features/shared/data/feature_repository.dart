@@ -110,6 +110,13 @@ class FeatureRepository {
         .toList();
   }
 
+  Future<List<JsonMap>> partnerLands() async {
+    userId;
+    return (await client.rpc('partner_lands') as List)
+        .map((r) => JsonMap.from(r as Map))
+        .toList();
+  }
+
   Future<void> updateAccess(
     String id,
     AccessScope scope, {
