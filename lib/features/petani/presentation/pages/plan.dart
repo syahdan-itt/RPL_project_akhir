@@ -231,10 +231,12 @@ class PetaniScheduleDetailPage extends StatelessWidget {
                       onPressed:
                           action == 'Jurnal' ||
                               action == 'Ubah tanggal' ||
-                              action == 'Batalkan'
+                              action == 'Batalkan' ||
+                              action == 'Catat panen'
                           ? () async {
                               await Navigator.pushNamed(c, switch (action) {
                                 'Jurnal' => PetaniJournalPage.routeName,
+                                'Catat panen' => PetaniHarvestPage.routeName,
                                 'Batalkan' =>
                                   PetaniScheduleCancelPage.routeName,
                                 _ => PetaniScheduleAdjustmentPage.routeName,
@@ -266,7 +268,7 @@ const scheduleLabels = {
   'active': 'Aktif',
   'rescheduled': 'Disesuaikan',
   'cancelled': 'Dibatalkan',
-  'harvested': 'Sudah panen',
+  'harvested': 'Selesai panen',
 };
 List<String> scheduleActions(String status) => switch (status) {
   'draft' => ['Aktifkan', 'Batalkan'],
