@@ -45,7 +45,7 @@ class FeatureCard extends StatelessWidget {
       border: Border.all(color: const Color(0xffe2e5e0)),
       borderRadius: BorderRadius.circular(20),
     ),
-    child: child,
+    child: Material(type: MaterialType.transparency, child: child),
   );
 }
 

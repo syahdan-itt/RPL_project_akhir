@@ -38,6 +38,108 @@ class FeatureRepository {
       await client.rpc('change_schedule_checked', params: parameters) as Map,
     );
   }
+
+  Future<List<JsonMap>> ownLands() async {
+    final farmer = await client
+        .from('farmers')
+        .select('id')
+        .eq('user_id', userId)
+        .single();
+    return await client
+        .from('lands')
+        .select('id,name')
+        .eq('farmer_id', farmer['id'])
+        .isFilter('archived_at', null)
+        .order('name');
+  }
+
+  Future<List<JsonMap>> searchRecipient(
+    String land,
+    String role,
+    String query,
+  ) async {
+    userId;
+    return (await client.rpc(
+      'search_recipient',
+      params: {'p_land_id': land, 'p_role': role, 'p_query': query.trim()},
+    ) as List).map((row) => JsonMap.from(row as Map)).toList();
+  }
+
+  Future<void> grantAccess(
+    String land,
+    JsonMap recipient,
+    AccessScope scope,
+  ) async {
+    userId;
+    final role = recipient['role'] as String;
+    final allowed = scope.forRole(role);
+    if (!allowed.any) {
+      throw ArgumentError('Pilih kategori data yang sah.');
+    }
+    final existing = await client
+        .from('access_permissions')
+        .select('id')
+        .eq('land_id', land)
+        .eq('grantee_user_id', recipient['user_id'])
+        .maybeSingle();
+    final fields = {...allowed.toJson(), 'status': 'active'};
+    if (existing == null) {
+      await client
+          .from('access_permissions')
+          .insert({
+            ...fields,
+            'land_id': land,
+            'grantee_user_id': recipient['user_id'],
+          })
+          .select('id')
+          .single();
+    } else {
+      await client
+          .from('access_permissions')
+          .update(fields)
+          .eq('id', existing['id'])
+          .select('id')
+          .single();
+    }
+  }
+}
+
+const recipientRoles = {
+  'land_owner': 'Pemilik Lahan',
+  'broker': 'Tengkulak',
+  'village_official': 'Perangkat Desa',
+};
+
+class AccessScope {
+  const AccessScope({
+    this.land = false,
+    this.schedule = false,
+    this.estimate = false,
+  });
+  final bool land;
+  final bool schedule;
+  final bool estimate;
+  bool get any => land || schedule || estimate;
+  AccessScope forRole(String role) => role == 'land_owner'
+      ? this
+      : ['broker', 'village_official'].contains(role)
+      ? AccessScope(estimate: estimate)
+      : const AccessScope();
+  JsonMap toJson() => {
+    'share_land': land,
+    'share_schedule': schedule,
+    'share_estimate': estimate,
+  };
+  static AccessScope fromJson(JsonMap row) => AccessScope(
+    land: row['share_land'] == true,
+    schedule: row['share_schedule'] == true,
+    estimate: row['share_estimate'] == true,
+  );
+  String get description => [
+    if (land) 'Informasi lahan',
+    if (schedule) 'Jadwal tanam',
+    if (estimate) 'Estimasi panen',
+  ].join(', ');
 }
 
 const cycleLabels = {
