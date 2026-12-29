@@ -10,8 +10,8 @@
 | Rujukan | §1.3, §4.3, §5.3, diagram 09 |
 | Dependensi integrasi Flutter | FE-10 |
 | Usulan branch baru | `feat/fe-14-pembatalan` |
-| PIC GitHub | Belum ditugaskan |
-| Branch aktif | Belum ditetapkan |
+| PIC GitHub | @yanuarizz |
+| Branch aktif | feature/remaining-features |
 
 ## Kontrak data dan batas tugas
 
@@ -26,9 +26,11 @@ Layanan pembatalan harus menghentikan pengingat dan mempertahankan riwayat dalam
 
 ## Bukti pengerjaan
 
-- Perubahan Flutter dan berkas terkait
-- Perintah uji dan hasil aktual
-- Hasil uji integrasi atau bukti layar dengan data sintetis
-- Hambatan atau kontrak yang masih ditunggu
+- Backend diperbarui melalui plugin Supabase atas izin administrator pengguna.
+- Migrasi `20261229025010`: `change_schedule` menerima pembatalan draf, termasuk tanpa baris panen. Alasan, kepemilikan, status akhir, riwayat, dan transaksi tetap diperiksa.
+- Sumber: `docs/backend/fe14-draft-cancellation.sql`.
+- Uji SQL aktual: `docs/backend/fe14-fe24-regression.sql`, 13 skenario gabungan lulus, 0 gagal. RPC diuji sebagai `authenticated` dengan identitas sintetis; seluruh fixture di-rollback dan diverifikasi tidak tersisa.
+- Rincian: `docs/backend/README.md`. Ini bukti backend, bukan bukti alur Flutter.
+- Belum selesai: integrasi UI pembatalan draf, widget test, Flutter analyze/test, dan pengujian perangkat. Checklist penerimaan tetap belum dicentang.
 
 Ikuti [panduan Kanban](../README.md). Status mengikuti lokasi berkas. Pertahankan nama berkas saat dipindah.
