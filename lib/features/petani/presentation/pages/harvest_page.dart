@@ -18,6 +18,7 @@ class PetaniHarvestPage extends StatelessWidget {
               child: Text('Pilih jadwal yang akan dicatat panennya.'),
             )
           : RemoteContent<JsonMap>(
+              listenForChanges: false,
               load: () => repo.schedule(id),
               builder: (data, reload) =>
                   HarvestForm(data: data, repository: repo, onReload: reload),
@@ -167,44 +168,41 @@ class _HarvestFormState extends State<HarvestForm> {
             TextField(
               controller: date,
               enabled: !busy,
-              decoration: featureInput('Tanggal panen aktual (YYYY-MM-DD) *')
-                  .copyWith(
-                    suffixIcon: IconButton(
-                      tooltip: 'Pilih tanggal panen',
-                      icon: const Icon(Icons.calendar_month_outlined),
-                      onPressed: busy
-                          ? null
-                          : () async {
-                              final now = DateTime.now().toUtc().add(
-                                const Duration(hours: 7),
-                              );
-                              final today = DateTime(
-                                now.year,
-                                now.month,
-                                now.day,
-                              );
-                              final start = DateTime.parse(
-                                schedule['planting_date'],
-                              );
-                              if (start.isAfter(today)) {
-                                setState(
-                                  () => error =
-                                      'Tanggal tanam masih di masa depan.',
-                                );
-                                return;
-                              }
-                              final picked = await showDatePicker(
-                                context: context,
-                                initialDate: today,
-                                firstDate: start,
-                                lastDate: today,
-                              );
-                              if (picked != null && mounted) {
-                                setState(() => date.text = dateOnly(picked));
-                              }
-                            },
-                    ),
-                  ),
+              decoration: featureInput('Tanggal panen aktual *').copyWith(
+                helperText: 'Format YYYY-MM-DD',
+                helperMaxLines: 2,
+                suffixIcon: IconButton(
+                  tooltip: 'Pilih tanggal panen',
+                  icon: const Icon(Icons.calendar_month_outlined),
+                  onPressed: busy
+                      ? null
+                      : () async {
+                          final now = DateTime.now().toUtc().add(
+                            const Duration(hours: 7),
+                          );
+                          final today = DateTime(now.year, now.month, now.day);
+                          final start = DateTime.parse(
+                            schedule['planting_date'],
+                          );
+                          if (start.isAfter(today)) {
+                            setState(
+                              () =>
+                                  error = 'Tanggal tanam masih di masa depan.',
+                            );
+                            return;
+                          }
+                          final picked = await showDatePicker(
+                            context: context,
+                            initialDate: today,
+                            firstDate: start,
+                            lastDate: today,
+                          );
+                          if (picked != null && mounted) {
+                            setState(() => date.text = dateOnly(picked));
+                          }
+                        },
+                ),
+              ),
             ),
             const SizedBox(height: 16),
             TextField(
@@ -213,8 +211,9 @@ class _HarvestFormState extends State<HarvestForm> {
               keyboardType: const TextInputType.numberWithOptions(
                 decimal: true,
               ),
-              decoration: featureInput('Hasil panen (kg, opsional)').copyWith(
-                helperText: 'Kosong: belum diketahui. Nol: hasil panen 0 kg.',
+              decoration: featureInput('Hasil panen (kg)').copyWith(
+                helperText: 'Opsional. Kosong: belum diketahui; nol: 0 kg.',
+                helperMaxLines: 3,
               ),
             ),
             const SizedBox(height: 16),

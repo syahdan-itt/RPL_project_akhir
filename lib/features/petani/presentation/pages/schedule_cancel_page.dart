@@ -16,6 +16,7 @@ class PetaniScheduleCancelPage extends StatelessWidget {
       child: id is! String
           ? const Center(child: Text('Pilih jadwal yang akan dibatalkan.'))
           : RemoteContent<JsonMap>(
+              listenForChanges: false,
               load: () => repo.schedule(id),
               builder: (data, reload) => CancelScheduleForm(
                 data: data,

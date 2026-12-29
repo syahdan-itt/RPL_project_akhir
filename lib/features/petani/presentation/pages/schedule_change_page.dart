@@ -16,6 +16,7 @@ class PetaniScheduleAdjustmentPage extends StatelessWidget {
       child: id is! String
           ? const Center(child: Text('Pilih jadwal dari daftar jadwal tanam.'))
           : RemoteContent<JsonMap>(
+              listenForChanges: false,
               load: () => repo.schedule(id),
               builder: (data, reload) => ScheduleChangeForm(
                 data: data,
@@ -155,29 +156,30 @@ class _ScheduleChangeFormState extends State<ScheduleChangeForm> {
         TextField(
           controller: date,
           enabled: !busy,
-          decoration: featureInput('Tanggal tanam baru (YYYY-MM-DD) *')
-              .copyWith(
-                suffixIcon: IconButton(
-                  tooltip: 'Pilih tanggal',
-                  onPressed: busy
-                      ? null
-                      : () async {
-                          final picked = await showDatePicker(
-                            context: context,
-                            initialDate:
-                                DateTime.tryParse(date.text) ??
-                                DateTime.parse(schedule['planting_date']),
-                            firstDate: DateTime(2000),
-                            lastDate: DateTime(2100),
-                          );
-                          if (picked != null && mounted) {
-                            date.text = dateOnly(picked);
-                            invalidate();
-                          }
-                        },
-                  icon: const Icon(Icons.calendar_month_outlined),
-                ),
-              ),
+          decoration: featureInput('Tanggal tanam baru *').copyWith(
+            helperText: 'Format YYYY-MM-DD',
+            helperMaxLines: 2,
+            suffixIcon: IconButton(
+              tooltip: 'Pilih tanggal',
+              onPressed: busy
+                  ? null
+                  : () async {
+                      final picked = await showDatePicker(
+                        context: context,
+                        initialDate:
+                            DateTime.tryParse(date.text) ??
+                            DateTime.parse(schedule['planting_date']),
+                        firstDate: DateTime(2000),
+                        lastDate: DateTime(2100),
+                      );
+                      if (picked != null && mounted) {
+                        date.text = dateOnly(picked);
+                        invalidate();
+                      }
+                    },
+              icon: const Icon(Icons.calendar_month_outlined),
+            ),
+          ),
           onChanged: (_) => invalidate(),
         ),
         const SizedBox(height: 16),

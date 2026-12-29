@@ -31,6 +31,10 @@ Realtime masih direncanakan. Gunakan kanal yang telah disetujui dan muat ulang p
 - Sumber: `docs/backend/fe24-access-events.sql`.
 - Uji SQL aktual: `docs/backend/fe14-fe24-regression.sql`, 13 skenario gabungan lulus, 0 gagal. Termasuk event cakupan/pencabutan, isolasi inbox, penarikan persetujuan, dan pembaruan tanpa perubahan nilai; fixture di-rollback.
 - Rincian kontrak dan batasan: `docs/backend/README.md`.
-- Belum selesai: langganan Flutter, pembersihan cache, validasi ulang setelah reconnect/resume, dan uji dua sesi melalui WebSocket. Bukti SQL tidak membuktikan pengiriman Realtime ke perangkat. Checklist penerimaan tetap belum dicentang.
+- Implementasi Flutter: `FeatureSessionController`, `FeatureSessionScope`, `FeatureAccessGuard`, dan invalidasi `RemoteContent`. Langganan notifications difilter user sesi aktif; event memicu pembacaan proyeksi, bukan sumber data lahan.
+- Kanal dilepas pada pergantian sesi, logout, penarikan persetujuan, dan pause. Data disembunyikan selama validasi ulang; respons lama diabaikan. Reconnect/resume memvalidasi profil dan persetujuan, lalu memuat ulang proyeksi. Muat ulang manual dan pemeriksaan berkala tersedia.
+- `flutter analyze --no-pub`: tanpa issue. `flutter test --no-pub`: 58 test lulus termasuk lima test sesi/invalidasi dan empat layout 320 px + teks 125%.
+- `flutter test --no-pub test_live/remaining_features_test.dart`: delapan skenario SDK nyata lulus dengan enam akun sintetis, termasuk dua sesi WebSocket online/offline dan pencabutan satu pasangan. Percobaan awal timeout; pengiriman berhasil pada diagnosis terisolasi dan pengulangan lengkap fixture baru. Tidak diklaim sebagai jaminan exactly-once Realtime.
+- Fixture SDK dan file kredensial sementara dibersihkan; verifikasi akun/lahan/audit sintetis tersisa 0. Pengiriman push OS terpisah dari invalidasi WebSocket dan belum diklaim diuji.
 
 Ikuti [panduan Kanban](../README.md). Status mengikuti lokasi berkas. Pertahankan nama berkas saat dipindah.

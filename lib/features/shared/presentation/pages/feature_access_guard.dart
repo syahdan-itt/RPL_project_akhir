@@ -8,6 +8,8 @@ enum PrivacyStatus { active, withdrawn, deleted }
 abstract final class FeatureAccess {
   static final status = ValueNotifier(PrivacyStatus.active);
   static final refresh = ValueNotifier(0);
+  static final ready = ValueNotifier(true);
+  static VoidCallback? retry;
   static final notificationArrivals = <String, DateTime>{};
   static void invalidate() => refresh.value++;
   static void suspend(PrivacyStatus value) {
@@ -33,7 +35,7 @@ class FeatureAccessGuard extends StatelessWidget {
     builder: (context, status, _) =>
         status == PrivacyStatus.active ||
             (allowAfterWithdrawal && status == PrivacyStatus.withdrawn)
-        ? child
+        ? _SessionReadyGuard(child: child)
         : FeaturePage(
             title: 'Privasi Akun',
             child: ListView(
@@ -72,6 +74,40 @@ class FeatureAccessGuard extends StatelessWidget {
                   child: const Text('Keluar'),
                 ),
               ],
+            ),
+          ),
+  );
+}
+
+class _SessionReadyGuard extends StatelessWidget {
+  const _SessionReadyGuard({required this.child});
+  final Widget child;
+  @override
+  Widget build(BuildContext context) => ValueListenableBuilder<bool>(
+    valueListenable: FeatureAccess.ready,
+    builder: (context, ready, _) => ready
+        ? child
+        : FeaturePage(
+            title: 'Periksa Akses',
+            child: Center(
+              child: Padding(
+                padding: const EdgeInsets.all(24),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(Icons.sync_lock_outlined, size: 40),
+                    const SizedBox(height: 16),
+                    const Text(
+                      'Data disembunyikan sampai koneksi dan akses Anda diperiksa kembali.',
+                      textAlign: TextAlign.center,
+                    ),
+                    TextButton(
+                      onPressed: FeatureAccess.retry,
+                      child: const Text('Periksa akses lagi'),
+                    ),
+                  ],
+                ),
+              ),
             ),
           ),
   );

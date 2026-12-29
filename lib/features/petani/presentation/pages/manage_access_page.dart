@@ -81,6 +81,7 @@ class PetaniManageAccessPage extends StatelessWidget {
     return FeaturePage(
       title: 'Kelola Akses',
       child: RemoteContent<List<JsonMap>>(
+        listenForChanges: false,
         load: repo.permissions,
         builder: (rows, reload) {
           final found = rows.where((r) => r['permission_id'] == id).firstOrNull;

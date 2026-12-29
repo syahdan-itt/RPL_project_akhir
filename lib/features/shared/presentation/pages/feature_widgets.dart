@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'feature_access_guard.dart';
+
 const featureGreen = Color(0xff195d3d);
 const featurePale = Color(0xffe2f4e8);
 
@@ -50,9 +52,15 @@ class FeatureCard extends StatelessWidget {
 }
 
 class RemoteContent<T> extends StatefulWidget {
-  const RemoteContent({super.key, required this.load, required this.builder});
+  const RemoteContent({
+    super.key,
+    required this.load,
+    required this.builder,
+    this.listenForChanges = true,
+  });
   final Future<T> Function() load;
   final Widget Function(T, Future<void> Function()) builder;
+  final bool listenForChanges;
   @override
   State<RemoteContent<T>> createState() => _RemoteContentState<T>();
 }
@@ -65,7 +73,24 @@ class _RemoteContentState<T> extends State<RemoteContent<T>> {
   @override
   void initState() {
     super.initState();
+    if (widget.listenForChanges) {
+      FeatureAccess.refresh.addListener(invalidate);
+    }
     reload();
+  }
+
+  void invalidate() {
+    reload();
+  }
+
+  @override
+  void dispose() {
+    if (widget.listenForChanges) {
+      FeatureAccess.refresh.removeListener(invalidate);
+    }
+    generation++;
+    data = null;
+    super.dispose();
   }
 
   Future<void> reload() async {
@@ -75,6 +100,10 @@ class _RemoteContentState<T> extends State<RemoteContent<T>> {
       failed = false;
       data = null;
     });
+    if (!FeatureAccess.ready.value ||
+        FeatureAccess.status.value != PrivacyStatus.active) {
+      return;
+    }
     try {
       final result = await widget.load();
       if (mounted && current == generation) {

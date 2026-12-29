@@ -13,6 +13,7 @@ class PetaniGrantAccessPage extends StatelessWidget {
     return FeaturePage(
       title: 'Beri Akses',
       child: RemoteContent<List<JsonMap>>(
+        listenForChanges: false,
         load: repo.ownLands,
         builder: (lands, reload) =>
             GrantAccessForm(lands: lands, repository: repo),
@@ -274,7 +275,7 @@ class _GrantAccessFormState extends State<GrantAccessForm> {
             TextField(
               controller: query,
               enabled: !busy,
-              decoration: featureInput('Email atau nomor HP penerima *'),
+              decoration: featureInput('Email atau nomor HP *'),
               onChanged: (_) => setState(reset),
               onSubmitted: (_) => search(),
             ),
