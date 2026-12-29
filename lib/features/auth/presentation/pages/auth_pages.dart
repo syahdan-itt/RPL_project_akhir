@@ -1,8 +1,12 @@
+import '../../data/auth_repository.dart';
+
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Halaman UI autentikasi berdasarkan rancangan 01-Authentication.
 class AuthPages extends StatefulWidget {
-  const AuthPages({super.key});
+  const AuthPages({super.key, this.repository});
+  final AuthRepository? repository;
 
   static const routeName = '/auth-pages';
 
@@ -13,16 +17,112 @@ class AuthPages extends StatefulWidget {
 enum _Screen { login, register, consent, forgot }
 
 class _AuthPagesState extends State<AuthPages> {
-  static const _green = Color(0xFF195D3D);
-  static const _background = Color(0xFFFAFAF6);
-  static const _ink = Color(0xFF101A15);
-  static const _muted = Color(0xFF66706B);
+  static const _green = Color(0xFF1B5E3B);
+  static const _background = Color(0xFFF7F8F4);
+  static const _ink = Color(0xFF18251D);
+  static const _muted = Color(0xFF536359);
 
   _Screen _screen = _Screen.login;
   bool _showPassword = false;
   bool _consent = false;
 
-  void _go(_Screen screen) => setState(() => _screen = screen);
+  final email = TextEditingController(),
+      passwordInput = TextEditingController(),
+      name = TextEditingController(),
+      phone = TextEditingController();
+  bool busy = false;
+  @override
+  void dispose() {
+    for (final field in [email, passwordInput, name, phone]) {
+      field.dispose();
+    }
+    super.dispose();
+  }
+
+  void _go(_Screen screen) {
+    if (busy) return;
+    if (screen == _Screen.login ||
+        screen == _Screen.register && _screen == _Screen.login) {
+      passwordInput.clear();
+      name.clear();
+      phone.clear();
+    }
+    setState(() {
+      _consent = false;
+      _showPassword = false;
+      _screen = screen;
+    });
+  }
+
+  Future<void> submit() async {
+    if (busy) return;
+    final address = email.text.trim(), secret = passwordInput.text;
+    if (!RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(address)) {
+      _message('Periksa alamat email.');
+      return;
+    }
+    if (_screen != _Screen.forgot && secret.isEmpty) {
+      _message('Masukkan kata sandi.');
+      return;
+    }
+    if (_screen == _Screen.register) {
+      if (name.text.trim().isEmpty ||
+          name.text.trim().length > 100 ||
+          phone.text.trim().length > 100 ||
+          secret.length < 6) {
+        _message(
+          'Isi nama, maksimal 100 karakter per nama dan nomor HP. Kata sandi minimal 6 karakter.',
+        );
+        return;
+      }
+      _go(_Screen.consent);
+      return;
+    }
+    setState(() => busy = true);
+    try {
+      if (_screen == _Screen.forgot) {
+        await Supabase.instance.client.auth.resetPasswordForEmail(address);
+        if (mounted) {
+          _message('Periksa email Anda.');
+        }
+        return;
+      }
+      final repo = widget.repository ?? AuthRepository.supabase();
+      if (_screen == _Screen.login) {
+        await repo.signIn(email: address, password: secret);
+        return;
+      }
+      if (!_consent) return;
+      await repo.signUp(
+        email: address,
+        password: secret,
+        fullname: name.text.trim(),
+        contact: phone.text.trim(),
+        consent: _consent,
+      );
+      if (mounted) {
+        busy = false;
+        _go(_Screen.login);
+        _message('Periksa email untuk verifikasi, lalu masuk.');
+      }
+    } on AuthException {
+      if (mounted) {
+        _message(
+          _screen == _Screen.login
+              ? 'Periksa email, kata sandi dan verifikasi akun.'
+              : 'Permintaan ditolak. Periksa data akun.',
+        );
+      }
+    } catch (_) {
+      if (mounted) {
+        _message('Permintaan gagal. Periksa koneksi dan coba lagi.');
+      }
+    } finally {
+      if (mounted) {
+        setState(() => busy = false);
+      }
+    }
+  }
 
   void _message(String text) =>
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
@@ -32,7 +132,8 @@ class _AuthPagesState extends State<AuthPages> {
     return Scaffold(
       backgroundColor: _background,
       body: SafeArea(
-        child: Center(
+        child: Align(
+          alignment: Alignment.topCenter,
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 440),
             child: SingleChildScrollView(
@@ -85,10 +186,7 @@ class _AuthPagesState extends State<AuthPages> {
         ),
       ),
       const SizedBox(height: 12),
-      _button(
-        'Masuk',
-        () => _message('UI dummy: masuk menggunakan data dummy.'),
-      ),
+      _button('Masuk', submit),
       const SizedBox(height: 14),
       Center(
         child: Wrap(
@@ -129,7 +227,7 @@ class _AuthPagesState extends State<AuthPages> {
       const SizedBox(height: 18),
       _field('Kata sandi *', 'Buat kata sandi', password: true),
       const SizedBox(height: 28),
-      _button('Lanjutkan', () => _go(_Screen.consent)),
+      _button('Lanjutkan', submit),
     ],
   );
 
@@ -139,7 +237,7 @@ class _AuthPagesState extends State<AuthPages> {
       _header('Penggunaan Data', _Screen.register),
       const SizedBox(height: 24),
       _description(
-        'Pelajari bagaimana Ayomacul menggunakan dan menyimpan data Anda.',
+        'Kebijakan G2-v2. Pelajari bagaimana Ayomacul menggunakan dan menyimpan data Anda.',
       ),
       const SizedBox(height: 22),
       Container(
@@ -164,7 +262,7 @@ class _AuthPagesState extends State<AuthPages> {
             Divider(height: 32),
             _InfoSection(
               'Penyimpanan data',
-              '[Durasi penyimpanan menunggu kebijakan tim]',
+              'Durasi penyimpanan belum ditentukan.',
             ),
             Divider(height: 32),
             _InfoSection(
@@ -175,6 +273,10 @@ class _AuthPagesState extends State<AuthPages> {
         ),
       ),
       const SizedBox(height: 18),
+      TextButton(
+        onPressed: () => _go(_Screen.login),
+        child: const Text('Tolak dan kembali'),
+      ),
       CheckboxListTile(
         value: _consent,
         onChanged: (value) => setState(() => _consent = value ?? false),
@@ -187,12 +289,7 @@ class _AuthPagesState extends State<AuthPages> {
         ),
       ),
       const SizedBox(height: 16),
-      _button(
-        'Daftar sebagai Petani',
-        _consent
-            ? () => _message('UI dummy: pendaftaran menggunakan data dummy.')
-            : null,
-      ),
+      _button('Daftar sebagai Petani', _consent ? submit : null),
     ],
   );
 
@@ -217,10 +314,7 @@ class _AuthPagesState extends State<AuthPages> {
         keyboardType: TextInputType.emailAddress,
       ),
       const SizedBox(height: 18),
-      _button(
-        'Kirim Tautan Reset',
-        () => _message('UI dummy: tautan reset tidak dikirim.'),
-      ),
+      _button('Kirim Tautan Reset', submit),
       const SizedBox(height: 16),
       Container(
         width: double.infinity,
@@ -271,7 +365,7 @@ class _AuthPagesState extends State<AuthPages> {
   Widget _title(String text) => Text(
     text,
     style: const TextStyle(
-      fontSize: 34,
+      fontSize: 30,
       fontWeight: FontWeight.w700,
       color: _ink,
     ),
@@ -299,6 +393,14 @@ class _AuthPagesState extends State<AuthPages> {
       ),
       const SizedBox(height: 10),
       TextField(
+        enabled: !busy,
+        controller: password
+            ? passwordInput
+            : label.startsWith('Email')
+            ? email
+            : label.startsWith('Nama')
+            ? name
+            : phone,
         keyboardType: keyboardType,
         obscureText: password && !_showPassword,
         decoration: InputDecoration(
@@ -339,17 +441,22 @@ class _AuthPagesState extends State<AuthPages> {
 
   Widget _button(String label, VoidCallback? onPressed) => SizedBox(
     width: double.infinity,
-    height: 54,
+    height: 52,
     child: FilledButton(
-      onPressed: onPressed,
+      onPressed: busy ? null : onPressed,
       style: FilledButton.styleFrom(
         backgroundColor: _green,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       ),
-      child: Text(
-        label,
-        style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600),
-      ),
+      child: busy
+          ? const SizedBox.square(
+              dimension: 20,
+              child: CircularProgressIndicator(strokeWidth: 2),
+            )
+          : Text(
+              label,
+              style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600),
+            ),
     ),
   );
 }
