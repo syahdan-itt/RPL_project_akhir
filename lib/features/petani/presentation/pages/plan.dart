@@ -228,15 +228,17 @@ class PetaniScheduleDetailPage extends StatelessWidget {
                     ),
                   for (final action in scheduleActions(p['status']))
                     OutlinedButton(
-                      onPressed: action == 'Jurnal' || action == 'Ubah tanggal'
+                      onPressed:
+                          action == 'Jurnal' ||
+                              action == 'Ubah tanggal' ||
+                              action == 'Batalkan'
                           ? () async {
-                              await Navigator.pushNamed(
-                                c,
-                                action == 'Jurnal'
-                                    ? PetaniJournalPage.routeName
-                                    : PetaniScheduleAdjustmentPage.routeName,
-                                arguments: arg,
-                              );
+                              await Navigator.pushNamed(c, switch (action) {
+                                'Jurnal' => PetaniJournalPage.routeName,
+                                'Batalkan' =>
+                                  PetaniScheduleCancelPage.routeName,
+                                _ => PetaniScheduleAdjustmentPage.routeName,
+                              }, arguments: arg);
                               reload();
                             }
                           : null,

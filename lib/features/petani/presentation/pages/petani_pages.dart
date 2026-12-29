@@ -2,7 +2,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 export 'schedule_change_page.dart';
+export 'schedule_cancel_page.dart';
 import 'schedule_change_page.dart';
+import 'schedule_cancel_page.dart';
 part 'journal.dart';
 part 'land.dart';
 part 'plan.dart';

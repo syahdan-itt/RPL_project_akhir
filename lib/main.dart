@@ -53,6 +53,8 @@ class MyApp extends StatelessWidget {
         const PetaniScheduleDetailPage(),
     PetaniScheduleAdjustmentPage.routeName: (context) =>
         const PetaniScheduleAdjustmentPage(),
+    PetaniScheduleCancelPage.routeName: (context) =>
+        const PetaniScheduleCancelPage(),
     PetaniJournalPage.routeName: (context) => const PetaniJournalPage(),
     PetaniActivityDetailPage.routeName: (context) =>
         const PetaniActivityDetailPage(),

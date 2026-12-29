@@ -31,6 +31,8 @@ Layanan pembatalan harus menghentikan pengingat dan mempertahankan riwayat dalam
 - Sumber: `docs/backend/fe14-draft-cancellation.sql`.
 - Uji SQL aktual: `docs/backend/fe14-fe24-regression.sql`, 13 skenario gabungan lulus, 0 gagal. RPC diuji sebagai `authenticated` dengan identitas sintetis; seluruh fixture di-rollback dan diverifikasi tidak tersisa.
 - Rincian: `docs/backend/README.md`. Ini bukti backend, bukan bukti alur Flutter.
-- Belum selesai: integrasi UI pembatalan draf, widget test, Flutter analyze/test, dan pengujian perangkat. Checklist penerimaan tetap belum dicentang.
+- Flutter: `schedule_cancel_page.dart`, route terdaftar di main, navigasi ID nyata dari detail jadwal, dialog konfirmasi, pemeriksaan revisi, error/reload dan cegah pengiriman ganda.
+- `flutter analyze --no-pub`: tanpa issue; `flutter test --no-pub`: 25 test lulus, termasuk empat widget test FE-14 untuk alasan spasi, batal dialog, kegagalan, dan keberhasilan draft/active/rescheduled.
+- Uji perangkat dan sesi SDK nyata belum dijalankan; kartu tetap in-progress sampai verifikasi akhir.
 
 Ikuti [panduan Kanban](../README.md). Status mengikuti lokasi berkas. Pertahankan nama berkas saat dipindah.
