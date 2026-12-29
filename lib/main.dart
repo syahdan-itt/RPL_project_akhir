@@ -9,6 +9,8 @@ import 'features/pemilik_lahan/presentation/pages/pemilik_lahan_pages.dart';
 import 'features/tengkulak/presentation/pages/tengkulak_pages.dart';
 import 'features/perangkat_desa/presentation/pages/desa_pages.dart';
 import 'features/shared/presentation/pages/shared_pages.dart';
+import 'features/shared/presentation/pages/feature_access_guard.dart';
+import 'features/shared/presentation/pages/feature_session_scope.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -53,6 +55,8 @@ class MyApp extends StatelessWidget {
         const PetaniScheduleDetailPage(),
     PetaniScheduleAdjustmentPage.routeName: (context) =>
         const PetaniScheduleAdjustmentPage(),
+    PetaniScheduleCancelPage.routeName: (context) =>
+        const PetaniScheduleCancelPage(),
     PetaniJournalPage.routeName: (context) => const PetaniJournalPage(),
     PetaniActivityDetailPage.routeName: (context) =>
         const PetaniActivityDetailPage(),
@@ -70,14 +74,17 @@ class MyApp extends StatelessWidget {
     SharedChangePasswordPage.routeName: (context) =>
         const SharedChangePasswordPage(),
     SharedPrivacyPage.routeName: (context) => const SharedPrivacyPage(),
+    SharedDeleteAccountPage.routeName: (context) =>
+        const SharedDeleteAccountPage(),
     PemilikLahanListPage.routeName: (context) => const PemilikLahanListPage(),
     PemilikLahanDetailPage.routeName: (context) =>
         const PemilikLahanDetailPage(),
     PemilikLahanEstimatePage.routeName: (context) =>
-        const SharedEstimateDetailPage(),
+        const PemilikLahanEstimatePage(),
     TengkulakEstimateListPage.routeName: (context) =>
         const TengkulakEstimateListPage(),
     DesaHomePage.routeName: (context) => const DesaHomePage(),
+    DesaRecapPage.routeName: (context) => const DesaRecapPage(),
     DesaKatamPage.routeName: (context) => const DesaKatamPage(),
     DesaKatamEditPage.routeName: (context) => const DesaKatamEditPage(),
     DesaAcuanPage.routeName: (context) => const DesaAcuanPage(),
@@ -87,6 +94,18 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return AuthGate(routes: routes, theme: AppTheme.light);
+    return FeatureSessionScope(
+      child: AuthGate(
+        routes: {
+          for (final entry in routes.entries)
+            entry.key: (context) => FeatureAccessGuard(
+              allowAfterWithdrawal:
+                  entry.key == SharedDeleteAccountPage.routeName,
+              child: entry.value(context),
+            ),
+        },
+        theme: AppTheme.light,
+      ),
+    );
   }
 }

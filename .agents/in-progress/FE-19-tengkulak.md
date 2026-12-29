@@ -10,8 +10,8 @@
 | Rujukan | §1.3, §3.2, §6.1, diagram 11 |
 | Dependensi integrasi Flutter | FE-01 |
 | Usulan branch baru | `feat/fe-19-tengkulak` |
-| PIC GitHub | Belum ditugaskan |
-| Branch aktif | Belum ditetapkan |
+| PIC GitHub | @yanuarizz |
+| Branch aktif | feature/remaining-features |
 
 ## Kontrak data dan batas tugas
 
@@ -26,9 +26,9 @@ RPC broker_estimates(). Gunakan hasil terbatas untuk siklus yang berjalan.
 
 ## Bukti pengerjaan
 
-- Perubahan Flutter dan berkas terkait
-- Perintah uji dan hasil aktual
-- Hasil uji integrasi atau bukti layar dengan data sintetis
-- Hambatan atau kontrak yang masih ditunggu
+- `broker_estimates_page.dart` dan `estimate_detail_page.dart` membaca RPC `broker_estimates()` saat daftar/detail dibuka. UI hanya merender label, kecamatan, dan estimasi.
+- Rute tengkulak diperbaiki dari rute pemilik menjadi rute shared yang sah. Referensi lama dicocokkan ulang dengan proyeksi server; detail hilang jika akses dicabut/siklus berakhir/tanggal berubah.
+- `flutter analyze --no-pub`: tanpa issue. `flutter test --no-pub`: 38 test lulus, termasuk dua widget test tiga kolom, pencabutan detail, kembali ke daftar, dan siklus berakhir.
+- Widget test tidak diklaim sebagai uji SDK atau pengiriman Realtime nyata; verifikasi akhir dicatat terpisah.
 
 Ikuti [panduan Kanban](../README.md). Status mengikuti lokasi berkas. Pertahankan nama berkas saat dipindah.

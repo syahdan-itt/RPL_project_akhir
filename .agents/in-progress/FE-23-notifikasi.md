@@ -10,8 +10,8 @@
 | Rujukan | §1.3, §5.3, §6.2, DBML reminders dan notifications |
 | Dependensi integrasi Flutter | FE-01 |
 | Usulan branch baru | `feat/fe-23-notifikasi` |
-| PIC GitHub | Belum ditugaskan |
-| Branch aktif | Belum ditetapkan |
+| PIC GitHub | @yanuarizz |
+| Branch aktif | feature/remaining-features |
 
 ## Kontrak data dan batas tugas
 
@@ -26,9 +26,10 @@ notifications dan reminders. Pengiriman ke perangkat belum teruji. Penjadwalan d
 
 ## Bukti pengerjaan
 
-- Perubahan Flutter dan berkas terkait
-- Perintah uji dan hasil aktual
-- Hasil uji integrasi atau bukti layar dengan data sintetis
-- Hambatan atau kontrak yang masih ditunggu
+- `notifications_page.dart` membaca notifikasi user sesi aktif, termasuk tanpa reminder. Penyimpanan baca hanya mengubah read_at; sent_at tetap dibaca dari reminders.
+- Tujuan aktivitas/jadwal dibaca ulang sesuai RLS sebelum navigasi. Siklus ditutup diarahkan ke detail baca saja; tujuan yang hilang tidak membuka aksi lama.
+- Waktu kirim layanan dibedakan dari kedatangan Realtime pada perangkat; jika waktu belum tersedia, UI menyatakan belum terukur.
+- `flutter analyze --no-pub`: tanpa issue. `flutter test --no-pub`: 49 test lulus; tiga test FE-23 mencakup batas absolut 60/61 detik, null sent_at, baca sekali, notifikasi tanpa reminder dan tujuan tidak berhak.
+- Pengiriman ke perangkat/target waktu produksi belum diklaim lulus dari mock; verifikasi Realtime nyata menyusul pada FE-24.
 
 Ikuti [panduan Kanban](../README.md). Status mengikuti lokasi berkas. Pertahankan nama berkas saat dipindah.

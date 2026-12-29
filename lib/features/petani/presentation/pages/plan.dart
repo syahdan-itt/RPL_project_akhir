@@ -228,21 +228,23 @@ class PetaniScheduleDetailPage extends StatelessWidget {
                     ),
                   for (final action in scheduleActions(p['status']))
                     OutlinedButton(
-                      onPressed: action == 'Jurnal'
+                      onPressed:
+                          action == 'Jurnal' ||
+                              action == 'Ubah tanggal' ||
+                              action == 'Batalkan' ||
+                              action == 'Catat panen'
                           ? () async {
-                              await Navigator.pushNamed(
-                                c,
-                                PetaniJournalPage.routeName,
-                                arguments: arg,
-                              );
+                              await Navigator.pushNamed(c, switch (action) {
+                                'Jurnal' => PetaniJournalPage.routeName,
+                                'Catat panen' => PetaniHarvestPage.routeName,
+                                'Batalkan' =>
+                                  PetaniScheduleCancelPage.routeName,
+                                _ => PetaniScheduleAdjustmentPage.routeName,
+                              }, arguments: arg);
                               reload();
                             }
                           : null,
-                      child: Text(
-                        action == 'Jurnal'
-                            ? action
-                            : '$action (belum tersedia)',
-                      ),
+                      child: Text(action),
                     ),
                 ],
               ),
@@ -266,7 +268,7 @@ const scheduleLabels = {
   'active': 'Aktif',
   'rescheduled': 'Disesuaikan',
   'cancelled': 'Dibatalkan',
-  'harvested': 'Sudah panen',
+  'harvested': 'Selesai panen',
 };
 List<String> scheduleActions(String status) => switch (status) {
   'draft' => ['Aktifkan', 'Batalkan'],

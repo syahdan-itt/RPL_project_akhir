@@ -10,8 +10,8 @@
 | Rujukan | §1.3, §4.3, §5.3, diagram 09 dan 20 |
 | Dependensi integrasi Flutter | FE-10 |
 | Usulan branch baru | `feat/fe-15-panen` |
-| PIC GitHub | Belum ditugaskan |
-| Branch aktif | Belum ditetapkan |
+| PIC GitHub | @yanuarizz |
+| Branch aktif | feature/remaining-features |
 
 ## Kontrak data dan batas tugas
 
@@ -26,9 +26,9 @@ Layanan penutupan siklus. Satu baris harvests per jadwal, estimasi terpisah dari
 
 ## Bukti pengerjaan
 
-- Perubahan Flutter dan berkas terkait
-- Perintah uji dan hasil aktual
-- Hasil uji integrasi atau bukti layar dengan data sintetis
-- Hambatan atau kontrak yang masih ditunggu
+- Implementasi `harvest_page.dart`: ID jadwal nyata, tanggal aktual wajib, berat opsional (null berbeda dari nol), konfirmasi, cek revisi, cegah kirim ganda, dan error/reload. Estimasi tidak dikirim sebagai pembaruan.
+- `flutter analyze --no-pub`: tanpa issue. `flutter test --no-pub`: 28 test lulus, termasuk tiga widget test panen (tanggal kosong, negatif/NaN, kosong/nol, batal, gagal, berhasil).
+- Label harvested menjadi Selesai panen; detail jadwal tertutup tidak menyediakan aksi perubahan.
+- Widget test terisolasi tidak diklaim sebagai uji sesi SDK nyata; verifikasi integrasi akhir masih diperlukan.
 
 Ikuti [panduan Kanban](../README.md). Status mengikuti lokasi berkas. Pertahankan nama berkas saat dipindah.
