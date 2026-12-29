@@ -10,8 +10,8 @@
 | Rujukan | §3.1.4, §4.1.3, diagram 08, 11 dan 18 |
 | Dependensi integrasi Flutter | FE-16 |
 | Usulan branch baru | `feat/fe-17-kelola-akses` |
-| PIC GitHub | Belum ditugaskan |
-| Branch aktif | Belum ditetapkan |
+| PIC GitHub | @yanuarizz |
+| Branch aktif | feature/remaining-features |
 
 ## Kontrak data dan batas tugas
 
@@ -26,9 +26,10 @@ access_permissions dengan kontrol akses server dan audit. Pencabutan per penerim
 
 ## Bukti pengerjaan
 
-- Perubahan Flutter dan berkas terkait
-- Perintah uji dan hasil aktual
-- Hasil uji integrasi atau bukti layar dengan data sintetis
-- Hambatan atau kontrak yang masih ditunggu
+- `manage_access_page.dart`: daftar server, status/kategori per penerima, edit sesuai role, konfirmasi nama penerima/lahan, cabut satu ID, refresh setelah sukses, status tetap saat gagal.
+- RPC tambahan `my_access_permissions()` memproyeksikan hanya izin lahan milik petani; RLS profil tidak diperluas. Sumber `docs/backend/fe17-permission-projection.sql`.
+- `flutter analyze --no-pub`: tanpa issue. `flutter test --no-pub`: 34 test lulus, termasuk tiga widget test kelola izin.
+- `docs/backend/fe13-fe24-regression.sql`: 20 skenario SQL lulus dan rollback, termasuk tiga pasangan izin, isolasi proyeksi penerima, dan pencabutan satu pasangan.
+- Widget dan SQL diuji terpisah; sesi SDK/perangkat nyata masih diperiksa pada validasi akhir.
 
 Ikuti [panduan Kanban](../README.md). Status mengikuti lokasi berkas. Pertahankan nama berkas saat dipindah.

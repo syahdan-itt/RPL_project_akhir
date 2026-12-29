@@ -102,6 +102,37 @@ class FeatureRepository {
           .single();
     }
   }
+
+  Future<List<JsonMap>> permissions() async {
+    userId;
+    return (await client.rpc('my_access_permissions') as List)
+        .map((row) => JsonMap.from(row as Map))
+        .toList();
+  }
+
+  Future<void> updateAccess(
+    String id,
+    AccessScope scope, {
+    bool revoke = false,
+  }) async {
+    final row = (await permissions())
+        .where((r) => r['permission_id'] == id)
+        .firstOrNull;
+    if (row == null || row['status'] != 'active') {
+      throw StateError('Izin tidak aktif.');
+    }
+    final allowed = scope.forRole(row['recipient_role']);
+    if (!revoke && !allowed.any) {
+      throw ArgumentError('Kategori wajib.');
+    }
+    await client
+        .from('access_permissions')
+        .update(revoke ? {'status': 'revoked'} : allowed.toJson())
+        .eq('id', id)
+        .eq('status', 'active')
+        .select('id')
+        .single();
+  }
 }
 
 const recipientRoles = {
