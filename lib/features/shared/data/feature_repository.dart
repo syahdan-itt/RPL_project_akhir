@@ -147,6 +147,16 @@ class FeatureRepository {
         .map((r) => JsonMap.from(r as Map))
         .toList();
   }
+
+  Future<JsonMap> districtSummary() async {
+    final official = await client
+        .from('village_officials')
+        .select('districts(name)')
+        .eq('user_id', userId)
+        .single();
+    final rows = await client.rpc('district_estimates');
+    return {'district': official['districts']['name'], 'estimates': rows};
+  }
 }
 
 class EstimateReference {

@@ -80,6 +80,7 @@ class MyApp extends StatelessWidget {
     TengkulakEstimateListPage.routeName: (context) =>
         const TengkulakEstimateListPage(),
     DesaHomePage.routeName: (context) => const DesaHomePage(),
+    DesaRecapPage.routeName: (context) => const DesaRecapPage(),
     DesaKatamPage.routeName: (context) => const DesaKatamPage(),
     DesaKatamEditPage.routeName: (context) => const DesaKatamEditPage(),
     DesaAcuanPage.routeName: (context) => const DesaAcuanPage(),

@@ -1,5 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+
+import 'district_summary_page.dart';
+export 'district_summary_page.dart';
 part 'guide.dart';
 
 const green = Color(0xFF195D3D);
@@ -82,139 +85,6 @@ class DesaShell extends StatelessWidget {
     ),
   );
 }
-
-class DesaHomePage extends StatefulWidget {
-  const DesaHomePage({super.key});
-  static const routeName = '/desa';
-  @override
-  State<DesaHomePage> createState() => _DesaHomePageState();
-}
-
-class _DesaHomePageState extends State<DesaHomePage> {
-  String month = 'Maret 2027';
-  @override
-  Widget build(BuildContext context) => DesaShell(
-    index: 0,
-    child: ListView(
-      padding: const EdgeInsets.all(20),
-      children: [
-        const Text(
-          'Beranda Desa',
-          style: TextStyle(fontSize: 26, fontWeight: FontWeight.bold),
-        ),
-        const Text('Kecamatan Sukamaju', style: TextStyle(color: muted)),
-        const SizedBox(height: 18),
-        card(
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  const Expanded(
-                    child: Text(
-                      'Rekap Estimasi Panen',
-                      style: TextStyle(
-                        fontSize: 19,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                  ),
-                  DropdownButton<String>(
-                    value: month,
-                    items: ['Maret 2027', 'April 2027', 'Mei 2027']
-                        .map((e) => DropdownMenuItem(value: e, child: Text(e)))
-                        .toList(),
-                    onChanged: (v) => setState(() => month = v!),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 12),
-              Text(
-                month == 'Maret 2027' ? '3 lahan' : '0 lahan',
-                style: const TextStyle(
-                  fontSize: 28,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-              const Text(
-                'Diperkirakan panen bulan ini.',
-                style: TextStyle(color: muted),
-              ),
-              const Divider(height: 28),
-              const Row(
-                children: [
-                  Expanded(child: Text('Padi IR64')),
-                  Text('2 lahan'),
-                ],
-              ),
-              const Divider(height: 28),
-              const Row(
-                children: [
-                  Expanded(child: Text('Padi Ciherang')),
-                  Text('1 lahan'),
-                ],
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 8),
-        const Text(
-          'Hanya mencakup data yang dibagikan oleh petani.',
-          style: TextStyle(color: muted),
-        ),
-        const SizedBox(height: 25),
-        const Text(
-          'Kelola Acuan',
-          style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-        ),
-        const SizedBox(height: 12),
-        _link(
-          context,
-          Icons.menu_book_outlined,
-          'Pedoman Katam',
-          'Atur rekomendasi waktu tanam per kecamatan.',
-          DesaKatamPage.routeName,
-        ),
-        const SizedBox(height: 12),
-        _link(
-          context,
-          Icons.layers_outlined,
-          'Acuan Varietas & Pemupukan',
-          'Atur umur panen, tahapan, dan dosis pupuk.',
-          DesaAcuanPage.routeName,
-        ),
-      ],
-    ),
-  );
-}
-
-Widget _link(
-  BuildContext context,
-  IconData icon,
-  String title,
-  String subtitle,
-  String route,
-) => InkWell(
-  onTap: () => Navigator.pushNamed(context, route),
-  child: card(
-    Row(
-      children: [
-        Icon(icon, color: green),
-        const SizedBox(width: 14),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(title, style: const TextStyle(fontWeight: FontWeight.bold)),
-              Text(subtitle, style: const TextStyle(color: muted)),
-            ],
-          ),
-        ),
-        const Icon(Icons.chevron_right),
-      ],
-    ),
-  ),
-);
 
 class DesaProfilePage extends StatelessWidget {
   const DesaProfilePage({super.key});
