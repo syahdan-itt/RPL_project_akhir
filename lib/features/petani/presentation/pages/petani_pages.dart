@@ -1,5 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+
+export 'schedule_change_page.dart';
+import 'schedule_change_page.dart';
 part 'journal.dart';
 part 'land.dart';
 part 'plan.dart';
@@ -36,7 +39,6 @@ class _Schedule {
     this.variety,
     this.plantDate, {
     this.status = 'Aktif',
-    this.reason,
     this.harvestDate,
     this.harvestKg,
     this.harvestNote,
@@ -45,7 +47,6 @@ class _Schedule {
   final String variety;
   final DateTime plantDate;
   final String status;
-  final String? reason;
   final DateTime? harvestDate;
   final double? harvestKg;
   final String? harvestNote;
@@ -501,210 +502,6 @@ Widget _outlineButton(String label, VoidCallback onPressed) => SizedBox(
     child: Text(label, style: const TextStyle(fontWeight: FontWeight.w600)),
   ),
 );
-
-class PetaniScheduleAdjustmentPage extends StatefulWidget {
-  const PetaniScheduleAdjustmentPage({super.key});
-  static const routeName = '/petani/ubah-tanggal';
-
-  @override
-  State<PetaniScheduleAdjustmentPage> createState() =>
-      _PetaniScheduleAdjustmentPageState();
-}
-
-class _PetaniScheduleAdjustmentPageState
-    extends State<PetaniScheduleAdjustmentPage> {
-  final _reasonController = TextEditingController();
-  DateTime? _newDate;
-
-  @override
-  void dispose() {
-    _reasonController.dispose();
-    super.dispose();
-  }
-
-  Future<void> _pickDate(_Schedule schedule) async {
-    final chosen = await showDatePicker(
-      context: context,
-      initialDate: _newDate ?? schedule.plantDate.add(const Duration(days: 5)),
-      firstDate: DateTime(2026, 1),
-      lastDate: DateTime(2030, 12, 31),
-    );
-    if (chosen != null) setState(() => _newDate = chosen);
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final schedule = ModalRoute.of(context)?.settings.arguments as _Schedule?;
-    if (schedule == null) {
-      return const Scaffold(
-        body: Center(child: Text('Jadwal tidak ditemukan.')),
-      );
-    }
-    final difference = _newDate?.difference(schedule.plantDate).inDays;
-    return Scaffold(
-      backgroundColor: _background,
-      body: SafeArea(
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 480),
-            child: ListView(
-              padding: const EdgeInsets.all(20),
-              children: [
-                _pageHeader(context, 'Ubah Tanggal Tanam'),
-                const SizedBox(height: 26),
-                _card(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        '${schedule.landName} · Padi ${schedule.variety}',
-                        style: const TextStyle(
-                          fontSize: 19,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                      _detailRow(
-                        'Tanggal tanam saat ini',
-                        _date(schedule.plantDate),
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: 24),
-                const Text(
-                  'Tanggal tanam baru *',
-                  style: TextStyle(fontWeight: FontWeight.w600, fontSize: 16),
-                ),
-                const SizedBox(height: 9),
-                InkWell(
-                  onTap: () => _pickDate(schedule),
-                  child: InputDecorator(
-                    decoration: _decoration(suffix: '▢'),
-                    child: Text(
-                      _newDate == null
-                          ? 'Pilih tanggal tanam baru'
-                          : _date(_newDate!),
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 20),
-                TextField(
-                  controller: _reasonController,
-                  maxLines: 3,
-                  decoration: _decoration(hint: 'Alasan perubahan *'),
-                ),
-                const SizedBox(height: 22),
-                if (_newDate != null)
-                  Container(
-                    padding: const EdgeInsets.all(18),
-                    decoration: BoxDecoration(
-                      color: _pale,
-                      borderRadius: BorderRadius.circular(16),
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const Text(
-                          'Jadwal Setelah Perubahan',
-                          style: TextStyle(
-                            color: _green,
-                            fontSize: 19,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                        const SizedBox(height: 12),
-                        Text(
-                          difference == 0
-                              ? 'Tanggal tanam tetap sama.'
-                              : 'Tanam ${difference! > 0 ? 'dimundurkan' : 'dimajukan'} ${difference.abs()} hari.',
-                        ),
-                        const Divider(height: 28),
-                        _adjustmentRow(
-                          'Pemupukan 1',
-                          schedule.plantDate.add(const Duration(days: 7)),
-                          _newDate!.add(const Duration(days: 7)),
-                        ),
-                        _adjustmentRow(
-                          'Pemupukan 2',
-                          schedule.plantDate.add(const Duration(days: 21)),
-                          _newDate!.add(const Duration(days: 21)),
-                        ),
-                        _adjustmentRow(
-                          'Estimasi panen',
-                          schedule.plantDate.add(const Duration(days: 110)),
-                          _newDate!.add(const Duration(days: 110)),
-                        ),
-                        const SizedBox(height: 10),
-                        const Text(
-                          'Kegiatan yang sudah selesai tidak berubah. Pengingat lainnya akan diperbarui.',
-                          style: TextStyle(color: _muted),
-                        ),
-                      ],
-                    ),
-                  ),
-                const SizedBox(height: 24),
-                _greenButton('Simpan Perubahan', () {
-                  if (_newDate == null ||
-                      _reasonController.text.trim().isEmpty) {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                        content: Text(
-                          'Pilih tanggal baru dan isi alasan perubahan.',
-                        ),
-                      ),
-                    );
-                    return;
-                  }
-                  _schedules.value = [
-                    for (final item in _schedules.value)
-                      if (identical(item, schedule))
-                        _Schedule(
-                          item.landName,
-                          item.variety,
-                          _newDate!,
-                          status: item.status,
-                        )
-                      else
-                        item,
-                  ];
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                      content: Text('Tanggal tanam berhasil diperbarui.'),
-                    ),
-                  );
-                  Navigator.pushNamedAndRemoveUntil(
-                    context,
-                    PetaniScheduleListPage.routeName,
-                    (_) => false,
-                  );
-                }),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _adjustmentRow(String title, DateTime before, DateTime after) =>
-      Padding(
-        padding: const EdgeInsets.symmetric(vertical: 7),
-        child: Row(
-          children: [
-            Expanded(child: Text(title)),
-            Text(
-              '${before.day}/${before.month}',
-              style: const TextStyle(color: _muted),
-            ),
-            const SizedBox(width: 20),
-            Text(
-              '${after.day}/${after.month}',
-              style: const TextStyle(fontWeight: FontWeight.w700),
-            ),
-          ],
-        ),
-      );
-}
 
 class PetaniHarvestPage extends StatefulWidget {
   const PetaniHarvestPage({super.key});

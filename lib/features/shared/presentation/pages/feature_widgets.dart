@@ -1,0 +1,169 @@
+import 'package:material_ui/material_ui.dart';
+
+const featureGreen = Color(0xff195d3d);
+const featurePale = Color(0xffe2f4e8);
+
+class FeaturePage extends StatelessWidget {
+  const FeaturePage({
+    super.key,
+    required this.title,
+    required this.child,
+    this.actions,
+  });
+  final String title;
+  final Widget child;
+  final List<Widget>? actions;
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    backgroundColor: const Color(0xfffafaf6),
+    appBar: AppBar(
+      title: Text(title, style: const TextStyle(fontWeight: FontWeight.w700)),
+      actions: actions,
+    ),
+    body: SafeArea(
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 600),
+          child: child,
+        ),
+      ),
+    ),
+  );
+}
+
+class FeatureCard extends StatelessWidget {
+  const FeatureCard({super.key, required this.child, this.highlight = false});
+  final Widget child;
+  final bool highlight;
+  @override
+  Widget build(BuildContext context) => Container(
+    width: double.infinity,
+    margin: const EdgeInsets.only(bottom: 16),
+    padding: const EdgeInsets.all(18),
+    decoration: BoxDecoration(
+      color: highlight ? featurePale : Colors.white,
+      border: Border.all(color: const Color(0xffe2e5e0)),
+      borderRadius: BorderRadius.circular(20),
+    ),
+    child: child,
+  );
+}
+
+class RemoteContent<T> extends StatefulWidget {
+  const RemoteContent({super.key, required this.load, required this.builder});
+  final Future<T> Function() load;
+  final Widget Function(T, Future<void> Function()) builder;
+  @override
+  State<RemoteContent<T>> createState() => _RemoteContentState<T>();
+}
+
+class _RemoteContentState<T> extends State<RemoteContent<T>> {
+  T? data;
+  bool loading = true;
+  bool failed = false;
+  int generation = 0;
+  @override
+  void initState() {
+    super.initState();
+    reload();
+  }
+
+  Future<void> reload() async {
+    final current = ++generation;
+    setState(() {
+      loading = true;
+      failed = false;
+      data = null;
+    });
+    try {
+      final result = await widget.load();
+      if (mounted && current == generation) {
+        setState(() {
+          data = result;
+          loading = false;
+        });
+      }
+    } catch (_) {
+      if (mounted && current == generation) {
+        setState(() {
+          failed = true;
+          loading = false;
+        });
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (loading) return const Center(child: CircularProgressIndicator());
+    if (failed || data == null) {
+      return Center(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Icon(Icons.cloud_off_outlined, size: 40),
+              const SizedBox(height: 12),
+              const Text(
+                'Data tidak tersedia. Periksa koneksi dan hak akses Anda.',
+                textAlign: TextAlign.center,
+              ),
+              TextButton(onPressed: reload, child: const Text('Coba lagi')),
+            ],
+          ),
+        ),
+      );
+    }
+    return widget.builder(data as T, reload);
+  }
+}
+
+InputDecoration featureInput(String label) => InputDecoration(
+  labelText: label,
+  filled: true,
+  fillColor: Colors.white,
+  border: OutlineInputBorder(borderRadius: BorderRadius.circular(16)),
+  contentPadding: const EdgeInsets.all(16),
+);
+
+Future<bool> confirmFeature(
+  BuildContext context,
+  String title,
+  String message, {
+  String confirmLabel = 'Konfirmasi',
+}) async =>
+    await showDialog<bool>(
+      context: context,
+      builder: (dialog) => AlertDialog(
+        title: Text(title),
+        content: SingleChildScrollView(child: Text(message)),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialog, false),
+            child: const Text('Kembali'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(dialog, true),
+            child: Text(confirmLabel),
+          ),
+        ],
+      ),
+    ) ??
+    false;
+
+class FeatureMessage extends StatelessWidget {
+  const FeatureMessage(this.message, {super.key, this.error = false});
+  final String message;
+  final bool error;
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.symmetric(vertical: 12),
+    child: Text(
+      message,
+      style: TextStyle(
+        color: error ? Theme.of(context).colorScheme.error : featureGreen,
+      ),
+    ),
+  );
+}
