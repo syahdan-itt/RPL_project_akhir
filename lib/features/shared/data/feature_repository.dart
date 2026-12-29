@@ -157,6 +157,24 @@ class FeatureRepository {
     final rows = await client.rpc('district_estimates');
     return {'district': official['districts']['name'], 'estimates': rows};
   }
+
+  Future<JsonMap> consent() async =>
+      await client
+          .from('data_consents')
+          .select('status,policy_version,consented_at,withdrawn_at')
+          .eq('user_id', userId)
+          .order('consented_at', ascending: false)
+          .limit(1)
+          .maybeSingle() ??
+      {'status': 'unknown'};
+
+  Future<void> withdrawConsent() async {
+    userId;
+    await client.rpc('withdraw_consent');
+  }
+
+  Future<void> signOut() async =>
+      client.auth.signOut(scope: SignOutScope.local);
 }
 
 class EstimateReference {

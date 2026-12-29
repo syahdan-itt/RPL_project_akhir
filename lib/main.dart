@@ -9,6 +9,7 @@ import 'features/pemilik_lahan/presentation/pages/pemilik_lahan_pages.dart';
 import 'features/tengkulak/presentation/pages/tengkulak_pages.dart';
 import 'features/perangkat_desa/presentation/pages/desa_pages.dart';
 import 'features/shared/presentation/pages/shared_pages.dart';
+import 'features/shared/presentation/pages/feature_access_guard.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -90,6 +91,13 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return AuthGate(routes: routes, theme: AppTheme.light);
+    return AuthGate(
+      routes: {
+        for (final entry in routes.entries)
+          entry.key: (context) =>
+              FeatureAccessGuard(child: entry.value(context)),
+      },
+      theme: AppTheme.light,
+    );
   }
 }

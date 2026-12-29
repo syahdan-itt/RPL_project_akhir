@@ -10,8 +10,8 @@
 | Rujukan | §3.2, §4.1.3, §5.3, diagram 08 |
 | Dependensi integrasi Flutter | FE-01 |
 | Usulan branch baru | `feat/fe-21-tarik-persetujuan` |
-| PIC GitHub | Belum ditugaskan |
-| Branch aktif | Belum ditetapkan |
+| PIC GitHub | @yanuarizz |
+| Branch aktif | feature/remaining-features |
 
 ## Kontrak data dan batas tugas
 
@@ -26,9 +26,9 @@ RPC withdraw_consent(). Penarikan pada SQL sudah diuji, alur Flutter perlu dibuk
 
 ## Bukti pengerjaan
 
-- Perubahan Flutter dan berkas terkait
-- Perintah uji dan hasil aktual
-- Hasil uji integrasi atau bukti layar dengan data sintetis
-- Hambatan atau kontrak yang masih ditunggu
+- `privacy_page.dart`, `FeatureRepository.withdrawConsent()` dan `FeatureAccessGuard`: status/versi/tanggal dari server, dialog terpisah, RPC penarikan, kegagalan mempertahankan status, sukses membuang subtree privat semua rute.
+- Tidak menggunakan pencabutan satu izin sebagai pengganti penarikan persetujuan. Akun tetap ada dan opsi keluar tersedia.
+- `flutter analyze --no-pub`: tanpa issue. `flutter test --no-pub`: 42 test lulus, termasuk batal/gagal/retry/sukses penarikan dan pembuangan subtree data privat.
+- Bukti SQL penarikan dan retensi akun ada pada `docs/backend/fe13-fe24-regression.sql`; penghentian langganan sesi diintegrasikan pada FE-24. Verifikasi SDK nyata belum diklaim.
 
 Ikuti [panduan Kanban](../README.md). Status mengikuti lokasi berkas. Pertahankan nama berkas saat dipindah.
