@@ -133,6 +133,26 @@ class _ConsentPanelState extends State<ConsentPanel> {
           ),
         ),
         if (error != null) FeatureMessage(error!, error: true),
+        FeatureCard(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text(
+                'Penghapusan Akun',
+                style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+              ),
+              const Text(
+                'Penghapusan akun memerlukan verifikasi dan konfirmasi tersendiri.',
+              ),
+              OutlinedButton(
+                onPressed: busy
+                    ? null
+                    : () => Navigator.pushNamed(context, '/shared/hapus-akun'),
+                child: const Text('Hapus Akun'),
+              ),
+            ],
+          ),
+        ),
       ],
     );
   }

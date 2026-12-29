@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 export 'estimate_detail_page.dart';
 export 'privacy_page.dart';
+export 'delete_account_page.dart';
 
 const _green = Color(0xFF195D3D);
 const _background = Color(0xFFFAFAF6);

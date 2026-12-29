@@ -73,6 +73,8 @@ class MyApp extends StatelessWidget {
     SharedChangePasswordPage.routeName: (context) =>
         const SharedChangePasswordPage(),
     SharedPrivacyPage.routeName: (context) => const SharedPrivacyPage(),
+    SharedDeleteAccountPage.routeName: (context) =>
+        const SharedDeleteAccountPage(),
     PemilikLahanListPage.routeName: (context) => const PemilikLahanListPage(),
     PemilikLahanDetailPage.routeName: (context) =>
         const PemilikLahanDetailPage(),
@@ -94,8 +96,11 @@ class MyApp extends StatelessWidget {
     return AuthGate(
       routes: {
         for (final entry in routes.entries)
-          entry.key: (context) =>
-              FeatureAccessGuard(child: entry.value(context)),
+          entry.key: (context) => FeatureAccessGuard(
+            allowAfterWithdrawal:
+                entry.key == SharedDeleteAccountPage.routeName,
+            child: entry.value(context),
+          ),
       },
       theme: AppTheme.light,
     );

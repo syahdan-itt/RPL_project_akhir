@@ -175,6 +175,30 @@ class FeatureRepository {
 
   Future<void> signOut() async =>
       client.auth.signOut(scope: SignOutScope.local);
+
+  Future<AccountDeletionResult> deleteAccount(
+    String confirmation,
+    String password,
+  ) async {
+    userId;
+    final result = await client.functions.invoke(
+      'delete-account',
+      body: {'confirm': confirmation, 'password': password},
+    );
+    return deletionResult(result.status, result.data);
+  }
+}
+
+enum AccountDeletionResult { accepted, deleted }
+
+AccountDeletionResult deletionResult(int status, Object? data) {
+  if (status == 200 && data is Map && data['message'] == 'Deleted') {
+    return AccountDeletionResult.deleted;
+  }
+  if (status == 202) {
+    return AccountDeletionResult.accepted;
+  }
+  throw StateError('Server belum mengonfirmasi penghapusan.');
 }
 
 class EstimateReference {

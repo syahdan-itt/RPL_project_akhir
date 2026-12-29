@@ -10,8 +10,8 @@
 | Rujukan | §4.1.3, §5.2–5.3, diagram 12 |
 | Dependensi integrasi Flutter | FE-01 |
 | Usulan branch baru | `feat/fe-22-hapus-akun` |
-| PIC GitHub | Belum ditugaskan |
-| Branch aktif | Belum ditetapkan |
+| PIC GitHub | @yanuarizz |
+| Branch aktif | feature/remaining-features |
 
 ## Kontrak data dan batas tugas
 
@@ -26,9 +26,10 @@ Layanan penghapusan dan penanganan data terkait masih dirancang. Gunakan akun si
 
 ## Bukti pengerjaan
 
-- Perubahan Flutter dan berkas terkait
-- Perintah uji dan hasil aktual
-- Hasil uji integrasi atau bukti layar dengan data sintetis
-- Hambatan atau kontrak yang masih ditunggu
+- `delete_account_page.dart`: aksi/rute terpisah, checkbox konsekuensi, password, teks HAPUS, dan konfirmasi akhir. Password hanya di controller sementara dan dibersihkan setelah percobaan.
+- Memanggil Edge Function `delete-account` dengan sesi aktif; tidak menghapus tabel/Auth dari Flutter dan tidak memakai withdraw_consent sebagai pengganti.
+- HTTP 200 + message Deleted berarti selesai; HTTP 202 hanya diterima. UI mengunci data privat dan membersihkan sesi hanya setelah penghapusan terkonfirmasi.
+- `flutter analyze --no-pub`: tanpa issue. `flutter test --no-pub`: 46 test lulus; parser respons dan tiga widget test mencakup batal, gagal, diterima, terhapus, serta retensi/pembersihan sesi.
+- Uji Edge Function menggunakan akun sintetis nyata belum diklaim; akan dicatat terpisah dari mock pada validasi akhir.
 
 Ikuti [panduan Kanban](../README.md). Status mengikuti lokasi berkas. Pertahankan nama berkas saat dipindah.

@@ -17,19 +17,33 @@ abstract final class FeatureAccess {
 
 /// Removes the protected subtree, including forms and navigation destinations.
 class FeatureAccessGuard extends StatelessWidget {
-  const FeatureAccessGuard({super.key, required this.child, this.repository});
+  const FeatureAccessGuard({
+    super.key,
+    required this.child,
+    this.repository,
+    this.allowAfterWithdrawal = false,
+  });
   final Widget child;
   final FeatureRepository? repository;
+  final bool allowAfterWithdrawal;
   @override
   Widget build(BuildContext context) => ValueListenableBuilder<PrivacyStatus>(
     valueListenable: FeatureAccess.status,
-    builder: (context, status, _) => status == PrivacyStatus.active
+    builder: (context, status, _) =>
+        status == PrivacyStatus.active ||
+            (allowAfterWithdrawal && status == PrivacyStatus.withdrawn)
         ? child
         : FeaturePage(
             title: 'Privasi Akun',
             child: ListView(
               padding: const EdgeInsets.all(24),
               children: [
+                if (status == PrivacyStatus.withdrawn)
+                  TextButton(
+                    onPressed: () =>
+                        Navigator.pushNamed(context, '/shared/hapus-akun'),
+                    child: const Text('Hapus Akun'),
+                  ),
                 FeatureCard(
                   highlight: true,
                   child: Text(
