@@ -1,99 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 
+export 'estimate_detail_page.dart';
+
 const _green = Color(0xFF195D3D);
 const _background = Color(0xFFFAFAF6);
 const _muted = Color(0xFF68736D);
 const _border = Color(0xFFE2E5E0);
-
-class SharedEstimateDetailPage extends StatelessWidget {
-  const SharedEstimateDetailPage({super.key});
-  static const routeName = '/shared/detail-estimasi-panen';
-
-  @override
-  Widget build(BuildContext context) => Scaffold(
-    backgroundColor: _background,
-    body: SafeArea(
-      child: ListView(
-        padding: const EdgeInsets.all(20),
-        children: [
-          Row(
-            children: [
-              IconButton(
-                onPressed: () => Navigator.pop(context),
-                icon: const Icon(Icons.arrow_back),
-                padding: EdgeInsets.zero,
-                constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
-              ),
-              const SizedBox(width: 8),
-              const Text(
-                'Detail Panen',
-                style: TextStyle(fontSize: 30, fontWeight: FontWeight.w700),
-              ),
-            ],
-          ),
-          const SizedBox(height: 22),
-          _card(
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: const [
-                Text(
-                  'Lahan Blok A',
-                  style: TextStyle(fontSize: 21, fontWeight: FontWeight.w700),
-                ),
-                SizedBox(height: 10),
-                Text(
-                  'Padi IR64',
-                  style: TextStyle(fontSize: 16, color: _muted),
-                ),
-                SizedBox(height: 8),
-                Text(
-                  'Tanggal tanam · 25 November 2026',
-                  style: TextStyle(fontSize: 16, color: _muted),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 22),
-          _card(
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Text(
-                  'Estimasi Panen',
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
-                ),
-                const SizedBox(height: 12),
-                const Text(
-                  '15 Maret 2027',
-                  style: TextStyle(fontSize: 28, fontWeight: FontWeight.w700),
-                ),
-                const SizedBox(height: 16),
-                const Divider(height: 1),
-                const SizedBox(height: 18),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: const [
-                    Text(
-                      'Panen Aktual',
-                      style: TextStyle(fontSize: 16, color: _muted),
-                    ),
-                    _StatusBadge('Selesai Panen'),
-                  ],
-                ),
-                const SizedBox(height: 14),
-                const Text(
-                  '16 Maret 2027',
-                  style: TextStyle(fontSize: 24, fontWeight: FontWeight.w700),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    ),
-  );
-}
 
 class SharedChangePasswordPage extends StatefulWidget {
   const SharedChangePasswordPage({super.key});

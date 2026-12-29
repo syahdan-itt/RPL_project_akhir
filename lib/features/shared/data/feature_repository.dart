@@ -140,6 +140,24 @@ class FeatureRepository {
         .select('id')
         .single();
   }
+
+  Future<List<JsonMap>> brokerEstimates() async {
+    userId;
+    return (await client.rpc('broker_estimates') as List)
+        .map((r) => JsonMap.from(r as Map))
+        .toList();
+  }
+}
+
+class EstimateReference {
+  const EstimateReference(this.land, this.district, this.estimate);
+  final String land;
+  final String district;
+  final String estimate;
+  bool matches(JsonMap row) =>
+      row['land_name'] == land &&
+      row['district'] == district &&
+      row['estimate'] == estimate;
 }
 
 const recipientRoles = {
