@@ -10,8 +10,8 @@
 | Rujukan | §3.3, §5.2, diagram 03 dan 11 |
 | Dependensi integrasi Flutter | FE-01, FE-23 |
 | Usulan branch baru | `feat/fe-24-realtime` |
-| PIC GitHub | Belum ditugaskan |
-| Branch aktif | Belum ditetapkan |
+| PIC GitHub | @yanuarizz |
+| Branch aktif | feature/remaining-features |
 
 ## Kontrak data dan batas tugas
 
@@ -26,9 +26,11 @@ Realtime masih direncanakan. Gunakan kanal yang telah disetujui dan muat ulang p
 
 ## Bukti pengerjaan
 
-- Perubahan Flutter dan berkas terkait
-- Perintah uji dan hasil aktual
-- Hasil uji integrasi atau bukti layar dengan data sintetis
-- Hambatan atau kontrak yang masih ditunggu
+- Backend diperbarui melalui plugin Supabase atas izin administrator pengguna.
+- Migrasi `20261229025021`: trigger perubahan izin mengirim notifikasi generik `access_changed` kepada akun terkait. Publikasi Realtime yang digunakan tetap `notifications`; data izin mentah tidak dipublikasikan.
+- Sumber: `docs/backend/fe24-access-events.sql`.
+- Uji SQL aktual: `docs/backend/fe14-fe24-regression.sql`, 13 skenario gabungan lulus, 0 gagal. Termasuk event cakupan/pencabutan, isolasi inbox, penarikan persetujuan, dan pembaruan tanpa perubahan nilai; fixture di-rollback.
+- Rincian kontrak dan batasan: `docs/backend/README.md`.
+- Belum selesai: langganan Flutter, pembersihan cache, validasi ulang setelah reconnect/resume, dan uji dua sesi melalui WebSocket. Bukti SQL tidak membuktikan pengiriman Realtime ke perangkat. Checklist penerimaan tetap belum dicentang.
 
 Ikuti [panduan Kanban](../README.md). Status mengikuti lokasi berkas. Pertahankan nama berkas saat dipindah.
