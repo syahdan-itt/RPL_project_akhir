@@ -3,9 +3,15 @@ import 'package:material_ui/material_ui.dart';
 import 'package:rpl_flutter/features/auth/presentation/pages/auth_gate.dart';
 import 'package:rpl_flutter/features/auth/presentation/pages/auth_pages.dart';
 import 'package:rpl_flutter/features/auth/data/auth_repository.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 class FakeAuth extends Fake implements AuthRepository {
   int calls = 0;
+  @override
+  Future<void> signIn({required String email, required String password}) async {
+    calls++;
+    throw const AuthException('Invalid login credentials');
+  }
   @override
   Future<bool> signUp({
     required String fullname,
@@ -71,5 +77,16 @@ void main() {
       expect(repo.calls, 1);
       expect(find.text('Penggunaan Data'), findsOneWidget);
     }
+  });
+
+  testWidgets('Login menampilkan pesan kredensial salah', (t) async {
+    final repo = FakeAuth();
+    await t.pumpWidget(MaterialApp(home: AuthPages(repository: repo)));
+    await t.enterText(find.byType(TextField).at(0), 'uji@example.org');
+    await t.enterText(find.byType(TextField).at(1), 'salah');
+    await t.tap(find.text('Masuk'));
+    await t.pumpAndSettle();
+    expect(repo.calls, 1);
+    expect(find.text('Email atau kata sandi salah.'), findsOneWidget);
   });
 }
