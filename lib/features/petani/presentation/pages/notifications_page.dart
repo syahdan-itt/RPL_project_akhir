@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'package:rpl_flutter/core/theme/app_theme.dart';
+
 import '../../../shared/data/feature_repository.dart';
 import '../../../shared/presentation/pages/feature_widgets.dart';
 import '../../../shared/presentation/pages/feature_access_guard.dart';
@@ -91,7 +93,7 @@ class _NotificationListState extends State<NotificationList> {
 
   @override
   Widget build(BuildContext context) => ListView(
-    padding: const EdgeInsets.all(20),
+    padding: const EdgeInsets.fromLTRB(20, 36, 20, 20),
     children: [
       TextButton.icon(
         onPressed: busyId != null ? null : widget.onReload,
@@ -109,16 +111,25 @@ class _NotificationListState extends State<NotificationList> {
             children: [
               ListTile(
                 contentPadding: EdgeInsets.zero,
-                title: Text(
-                  row['title'],
-                  style: TextStyle(
-                    fontWeight: row['read_at'] == null
-                        ? FontWeight.bold
-                        : FontWeight.normal,
+                isThreeLine: true,
+                title: SizedBox(
+                  width: 160,
+                  child: Text(
+                    row['title'],
+                    style: TextStyle(
+                      fontSize: 22,
+                      fontWeight: row['read_at'] == null
+                          ? FontWeight.bold
+                          : FontWeight.normal,
+                    ),
                   ),
                 ),
                 subtitle: Text(
                   '${row['message']}\n${row['read_at'] == null ? 'Belum dibaca' : 'Sudah dibaca'}',
+                  style: const TextStyle(
+                    color: AppTheme.textSecondary,
+                    fontSize: 16,
+                  ),
                 ),
                 trailing: busyId == row['id']
                     ? const SizedBox(
@@ -129,7 +140,12 @@ class _NotificationListState extends State<NotificationList> {
                     : const Icon(Icons.chevron_right),
                 onTap: busyId == null ? () => open(row) : null,
               ),
-              Text('Dibuat: ${row['created_at']}'),
+              const SizedBox(height: 12),
+              Text(
+                'Dibuat:',
+                style: const TextStyle(color: AppTheme.textSecondary),
+              ),
+              Text(row['created_at'], style: const TextStyle(fontSize: 16)),
               if (row['reminders'] is Map) ...[
                 Text(
                   'Jadwal pengingat: ${row['reminders']['remind_at'] ?? 'Belum tersedia'}',
@@ -146,10 +162,14 @@ class _NotificationListState extends State<NotificationList> {
                   null => 'Target pengiriman belum dapat diukur',
                 }),
               ],
-              Text(
-                FeatureAccess.notificationArrivals[row['id']] == null
-                    ? 'Waktu tiba perangkat belum terukur'
-                    : 'Tiba melalui Realtime: ${FeatureAccess.notificationArrivals[row['id']]!.toLocal()}',
+              ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 240),
+                child: Text(
+                  FeatureAccess.notificationArrivals[row['id']] == null
+                      ? 'Waktu tiba perangkat belum terukur'
+                      : 'Tiba melalui Realtime: ${FeatureAccess.notificationArrivals[row['id']]!.toLocal()}',
+                  style: const TextStyle(fontSize: 16),
+                ),
               ),
             ],
           ),
