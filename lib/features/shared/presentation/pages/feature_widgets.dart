@@ -1,9 +1,10 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:rpl_flutter/core/theme/app_theme.dart';
 
 import 'feature_access_guard.dart';
 
-const featureGreen = Color(0xff195d3d);
-const featurePale = Color(0xffe2f4e8);
+const featureGreen = AppTheme.primary;
+const featurePale = AppTheme.successSurface;
 
 class FeaturePage extends StatelessWidget {
   const FeaturePage({
@@ -17,10 +18,12 @@ class FeaturePage extends StatelessWidget {
   final List<Widget>? actions;
   @override
   Widget build(BuildContext context) => Scaffold(
-    backgroundColor: const Color(0xfffafaf6),
+    backgroundColor: AppTheme.background,
     appBar: AppBar(
       title: Text(title, style: const TextStyle(fontWeight: FontWeight.w700)),
       actions: actions,
+      backgroundColor: AppTheme.background,
+      surfaceTintColor: Colors.transparent,
     ),
     body: SafeArea(
       child: Center(
@@ -41,11 +44,11 @@ class FeatureCard extends StatelessWidget {
   Widget build(BuildContext context) => Container(
     width: double.infinity,
     margin: const EdgeInsets.only(bottom: 16),
-    padding: const EdgeInsets.all(18),
+    padding: const EdgeInsets.all(16),
     decoration: BoxDecoration(
-      color: highlight ? featurePale : Colors.white,
-      border: Border.all(color: const Color(0xffe2e5e0)),
-      borderRadius: BorderRadius.circular(20),
+      color: highlight ? featurePale : AppTheme.surface,
+      border: Border.all(color: AppTheme.border),
+      borderRadius: BorderRadius.circular(16),
     ),
     child: Material(type: MaterialType.transparency, child: child),
   );
@@ -148,13 +151,23 @@ class _RemoteContentState<T> extends State<RemoteContent<T>> {
   }
 }
 
-InputDecoration featureInput(String label) => InputDecoration(
-  labelText: label,
-  filled: true,
-  fillColor: Colors.white,
-  border: OutlineInputBorder(borderRadius: BorderRadius.circular(16)),
-  contentPadding: const EdgeInsets.all(16),
-);
+InputDecoration featureInput(String? label) {
+  OutlineInputBorder outline(Color color) => OutlineInputBorder(
+    borderRadius: BorderRadius.circular(12),
+    borderSide: BorderSide(color: color),
+  );
+  return InputDecoration(
+    labelText: label,
+    filled: true,
+    fillColor: AppTheme.surface,
+    contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+    border: outline(AppTheme.border),
+    enabledBorder: outline(AppTheme.border),
+    focusedBorder: outline(AppTheme.primary),
+    errorBorder: outline(AppTheme.error),
+    focusedErrorBorder: outline(AppTheme.error),
+  );
+}
 
 Future<bool> confirmFeature(
   BuildContext context,
@@ -190,9 +203,7 @@ class FeatureMessage extends StatelessWidget {
     padding: const EdgeInsets.symmetric(vertical: 12),
     child: Text(
       message,
-      style: TextStyle(
-        color: error ? Theme.of(context).colorScheme.error : featureGreen,
-      ),
+      style: TextStyle(color: error ? AppTheme.error : featureGreen),
     ),
   );
 }

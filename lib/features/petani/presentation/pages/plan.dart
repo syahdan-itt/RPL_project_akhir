@@ -3,9 +3,16 @@ part of 'petani_pages.dart';
 typedef _PlanRow = Map<String, dynamic>;
 
 class _PlanView extends StatefulWidget {
-  const _PlanView(this.title, this.load, this.content, {this.index});
+  const _PlanView(
+    this.title,
+    this.load,
+    this.content, {
+    this.index,
+    this.showRefresh = true,
+  });
   final String title;
   final int? index;
+  final bool showRefresh;
   final Future<_PlanRow> Function(SupabaseClient) load;
   final Widget Function(BuildContext, _PlanRow, VoidCallback) content;
   @override
@@ -16,7 +23,9 @@ class _PlanViewState extends State<_PlanView> {
   late Future<_PlanRow> data = widget.load(Supabase.instance.client);
   void refresh() {
     if (mounted) {
-      setState(() => data = widget.load(Supabase.instance.client));
+      setState(() {
+        data = widget.load(Supabase.instance.client);
+      });
     }
   }
 
@@ -54,11 +63,12 @@ class _PlanViewState extends State<_PlanView> {
                     ),
                   ),
                 ),
-                IconButton(
-                  onPressed: refresh,
-                  tooltip: 'Muat ulang',
-                  icon: const Icon(Icons.refresh),
-                ),
+                if (widget.showRefresh)
+                  IconButton(
+                    onPressed: refresh,
+                    tooltip: 'Muat ulang',
+                    icon: const Icon(Icons.refresh),
+                  ),
               ],
             ),
             const SizedBox(height: 20),
@@ -69,7 +79,7 @@ class _PlanViewState extends State<_PlanView> {
     );
     return widget.index == null
         ? Scaffold(
-            backgroundColor: const Color(0xfffafaf6),
+            backgroundColor: _background,
             body: SafeArea(
               child: Center(
                 child: ConstrainedBox(
@@ -131,7 +141,7 @@ class _ScheduleCardsState extends State<_ScheduleCards> {
           ],
         ),
         if (plans.isEmpty) const Text('Belum ada jadwal.'),
-        for (final p in plans)
+        for (final p in plans) ...[
           _card(
             child: Material(
               color: Colors.transparent,
@@ -139,7 +149,7 @@ class _ScheduleCardsState extends State<_ScheduleCards> {
                 title: Text(p['lands']['name']),
                 trailing: const Icon(Icons.chevron_right),
                 subtitle: Text(
-                  "${scheduleLabels[p['status']]} · Tanam ${p['planting_date']}\nEstimasi panen · ${_estimateOf(p['harvests'])}",
+                  "${scheduleLabels[p['status']]} · Tanam ${_displayPlanDate(p['planting_date'])}\nEstimasi panen · ${_displayPlanDate(_estimateOf(p['harvests']))}",
                 ),
                 onTap: () async {
                   await Navigator.pushNamed(
@@ -152,6 +162,8 @@ class _ScheduleCardsState extends State<_ScheduleCards> {
               ),
             ),
           ),
+          const SizedBox(height: 12),
+        ],
       ],
     );
   }
@@ -167,6 +179,7 @@ class PetaniScheduleFormPage extends StatelessWidget {
       'Buat Jadwal Tanam',
       _choices,
       (c, d, r) => PlantForm(d, arg),
+      showRefresh: false,
     );
   }
 }
@@ -183,6 +196,7 @@ class PetaniSchedulePreviewPage extends StatelessWidget {
             'Pratinjau jadwal',
             (db) => arg.send(db, false),
             (c, d, r) => SchedulePreview(arg, d),
+            showRefresh: false,
           );
   }
 }
@@ -211,8 +225,11 @@ class PetaniScheduleDetailPage extends StatelessWidget {
                     'Estimasi panen': harvest?['estimated_harvest_date'],
                     'Realisasi': harvest?['actual_harvest_date'],
                   }.entries)
-                    _detailRow(e.key, e.value ?? '—'),
-                  const Text('Riwayat'),
+                    _detailRow(e.key, _displayPlanDate(e.value)),
+                  const Text(
+                    'Riwayat',
+                    style: TextStyle(fontWeight: FontWeight.w700, fontSize: 18),
+                  ),
                   if (d['history'].isEmpty) const Text('Belum ada perubahan.'),
                   for (final h in d['history'])
                     Material(
@@ -227,7 +244,8 @@ class PetaniScheduleDetailPage extends StatelessWidget {
                       ),
                     ),
                   for (final action in scheduleActions(p['status']))
-                    OutlinedButton(
+                    _scheduleActionButton(
+                      action,
                       onPressed:
                           action == 'Jurnal' ||
                               action == 'Ubah tanggal' ||
@@ -244,13 +262,31 @@ class PetaniScheduleDetailPage extends StatelessWidget {
                               reload();
                             }
                           : null,
-                      child: Text(action),
                     ),
                 ],
               ),
             );
-          });
+          }, showRefresh: false);
   }
+}
+
+String _displayPlanDate(dynamic value) {
+  final parsed = DateTime.tryParse(value?.toString() ?? '');
+  return parsed == null ? '—' : _date(parsed);
+}
+
+Widget _scheduleActionButton(String action, {VoidCallback? onPressed}) {
+  if (action == 'Catat panen') {
+    return FilledButton(onPressed: onPressed, child: Text(action));
+  }
+  if (action == 'Batalkan') {
+    return TextButton(
+      onPressed: onPressed,
+      style: TextButton.styleFrom(foregroundColor: AppTheme.error),
+      child: Text(action),
+    );
+  }
+  return OutlinedButton(onPressed: onPressed, child: Text(action));
 }
 
 String _iso(DateTime d) => d.toIso8601String().split('T').first;
@@ -354,23 +390,32 @@ class _PlantFormState extends State<PlantForm> {
     void Function(_PlanRow) select,
   ) => Padding(
     padding: const EdgeInsets.symmetric(vertical: 10),
-    child: DropdownButtonFormField<_PlanRow>(
-      key: ObjectKey(value ?? label),
-      initialValue: value,
-      isExpanded: true,
-      decoration: _decoration().copyWith(labelText: label),
-      items: [
-        for (final o in options)
-          DropdownMenuItem<_PlanRow>(
-            value: o,
-            child: Text(title(o), overflow: TextOverflow.ellipsis),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(label, style: const TextStyle(fontWeight: FontWeight.w600)),
+        const SizedBox(height: 8),
+        DropdownButtonFormField<_PlanRow>(
+          key: ObjectKey(value ?? label),
+          initialValue: value,
+          isExpanded: true,
+          decoration: _decoration().copyWith(
+            hintText: 'Pilih ${label.toLowerCase()}',
           ),
+          items: [
+            for (final o in options)
+              DropdownMenuItem<_PlanRow>(
+                value: o,
+                child: Text(title(o), overflow: TextOverflow.ellipsis),
+              ),
+          ],
+          onChanged: (v) => setState(() {
+            select(v!);
+            plant = null;
+            sow = null;
+          }),
+        ),
       ],
-      onChanged: (v) => setState(() {
-        select(v!);
-        plant = null;
-        sow = null;
-      }),
     ),
   );
   Future<void> pick(bool seed) async {
@@ -452,12 +497,8 @@ class _PlantFormState extends State<PlantForm> {
             ),
         ],
         if (season != null)
-          Container(
-            padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(
-              color: _pale,
-              borderRadius: BorderRadius.circular(14),
-            ),
+          FeatureCard(
+            highlight: true,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -465,27 +506,51 @@ class _PlantFormState extends State<PlantForm> {
                   'Rekomendasi Waktu Tanam',
                   style: TextStyle(color: _green, fontWeight: FontWeight.bold),
                 ),
-                Text("${season!['start_date']} – ${season!['end_date']}"),
-                Text("Sumber · ${season!['source']}"),
+                Text(
+                  'Katam · Kecamatan ${land!['districts']['name']}',
+                  style: const TextStyle(color: _muted),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  '${_displayPlanDate(season!['start_date'])} – ${_displayPlanDate(season!['end_date'])}',
+                  style: const TextStyle(
+                    color: _green,
+                    fontSize: 20,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                if (season!['source'] != null)
+                  Text('Sumber · ${season!['source']}'),
               ],
             ),
           ),
         if (season != null && version != null) ...[
-          OutlinedButton(
-            onPressed: () => pick(false),
-            child: Text(
-              plant == null
-                  ? 'Pilih tanggal tanam'
-                  : 'Tanam · ${_date(plant!)}',
+          SizedBox(
+            height: 52,
+            child: OutlinedButton.icon(
+              onPressed: () => pick(false),
+              icon: const Icon(Icons.calendar_month_outlined),
+              label: Text(
+                plant == null
+                    ? 'Pilih tanggal tanam'
+                    : 'Tanam · ${_date(plant!)}',
+              ),
             ),
           ),
           if (hss)
-            OutlinedButton(
-              onPressed: plant == null ? null : () => pick(true),
-              child: Text(
-                sow == null
-                    ? 'Pilih tanggal semai (wajib)'
-                    : 'Semai · ${_date(sow!)}',
+            Padding(
+              padding: const EdgeInsets.only(top: 12),
+              child: SizedBox(
+                height: 52,
+                child: OutlinedButton.icon(
+                  onPressed: plant == null ? null : () => pick(true),
+                  icon: const Icon(Icons.calendar_month_outlined),
+                  label: Text(
+                    sow == null
+                        ? 'Pilih tanggal semai (wajib)'
+                        : 'Semai · ${_date(sow!)}',
+                  ),
+                ),
               ),
             ),
           if (hss && sow != null && estimate == null)

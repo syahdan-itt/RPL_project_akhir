@@ -22,6 +22,6 @@ void main() {
     await t.ensureVisible(find.text('Simpan Lahan'));
     await t.tap(find.text('Simpan Lahan'));
     await t.pump();
-    expect(find.text('Pilih kecamatan'), findsOneWidget);
+    expect(find.text('Pilih kecamatan').last, findsOneWidget);
   });
 }

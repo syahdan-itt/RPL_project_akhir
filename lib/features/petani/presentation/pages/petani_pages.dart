@@ -1,4 +1,6 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:rpl_flutter/core/theme/app_theme.dart';
+import 'package:rpl_flutter/features/shared/presentation/pages/feature_widgets.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 export 'schedule_change_page.dart';
@@ -16,10 +18,10 @@ part 'journal.dart';
 part 'land.dart';
 part 'plan.dart';
 
-const _green = Color(0xFF195D3D);
-const _pale = Color(0xFFE2F4E8);
-const _background = Color(0xFFFAFAF6);
-const _muted = Color(0xFF68736D);
+const _green = AppTheme.primary;
+const _pale = AppTheme.successSurface;
+const _background = AppTheme.background;
+const _muted = AppTheme.textSecondary;
 
 String _date(DateTime value) {
   const months = [
@@ -148,8 +150,10 @@ class _PetaniHomePageState extends State<PetaniHomePage> {
         const SizedBox(height: 22),
         const _LandSummary(),
         const SizedBox(height: 22),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceAround,
+        Wrap(
+          alignment: WrapAlignment.spaceAround,
+          spacing: 12,
+          runSpacing: 12,
           children: [
             _QuickAction(Icons.add, 'Tambah Lahan', _openAddLand),
             _QuickAction(
@@ -334,7 +338,7 @@ class _IconTile extends StatelessWidget {
     height: 48,
     decoration: BoxDecoration(
       color: _pale,
-      borderRadius: BorderRadius.circular(14),
+      borderRadius: BorderRadius.circular(12),
     ),
     child: Icon(icon, color: _green),
   );
@@ -375,46 +379,34 @@ class _Activity extends StatelessWidget {
 }
 
 Widget _card({required Widget child}) => Container(
-  padding: const EdgeInsets.all(18),
+  padding: const EdgeInsets.all(16),
   decoration: BoxDecoration(
-    color: Colors.white,
-    border: Border.all(color: const Color(0xFFE1E4DF)),
-    borderRadius: BorderRadius.circular(18),
+    color: AppTheme.surface,
+    border: Border.all(color: AppTheme.border),
+    borderRadius: BorderRadius.circular(16),
   ),
   child: child,
 );
 
 Widget _greenButton(String label, VoidCallback onPressed) => SizedBox(
   width: double.infinity,
-  height: 54,
+  height: 52,
   child: FilledButton(
     onPressed: onPressed,
     style: FilledButton.styleFrom(
       backgroundColor: _green,
+      foregroundColor: AppTheme.surface,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
     ),
     child: Text(
       label,
-      style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600),
+      style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
     ),
   ),
 );
 
-InputDecoration _decoration({String? hint, String? suffix}) => InputDecoration(
-  hintText: hint,
-  suffixText: suffix,
-  filled: true,
-  fillColor: Colors.white,
-  contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 18),
-  border: OutlineInputBorder(
-    borderRadius: BorderRadius.circular(13),
-    borderSide: const BorderSide(color: Color(0xFFE1E4DF)),
-  ),
-  enabledBorder: OutlineInputBorder(
-    borderRadius: BorderRadius.circular(13),
-    borderSide: const BorderSide(color: Color(0xFFE1E4DF)),
-  ),
-);
+InputDecoration _decoration({String? hint, String? suffix}) =>
+    featureInput(null).copyWith(hintText: hint, suffixText: suffix);
 
 void _dummy(BuildContext context) => ScaffoldMessenger.of(context)
     .showSnackBar(const SnackBar(content: Text('Halaman ini belum dibuat.')));

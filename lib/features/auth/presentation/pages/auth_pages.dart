@@ -1,5 +1,6 @@
 import '../../data/auth_repository.dart';
 
+import 'package:rpl_flutter/core/theme/app_theme.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -17,14 +18,15 @@ class AuthPages extends StatefulWidget {
 enum _Screen { login, register, consent, forgot }
 
 class _AuthPagesState extends State<AuthPages> {
-  static const _green = Color(0xFF1B5E3B);
-  static const _background = Color(0xFFF7F8F4);
-  static const _ink = Color(0xFF18251D);
-  static const _muted = Color(0xFF536359);
+  static const _green = AppTheme.primary;
+  static const _background = AppTheme.background;
+  static const _ink = AppTheme.textPrimary;
+  static const _muted = AppTheme.textSecondary;
 
   _Screen _screen = _Screen.login;
   bool _showPassword = false;
   bool _consent = false;
+  final _scrollController = ScrollController();
 
   final email = TextEditingController(),
       passwordInput = TextEditingController(),
@@ -33,6 +35,7 @@ class _AuthPagesState extends State<AuthPages> {
   bool busy = false;
   @override
   void dispose() {
+    _scrollController.dispose();
     for (final field in [email, passwordInput, name, phone]) {
       field.dispose();
     }
@@ -51,6 +54,9 @@ class _AuthPagesState extends State<AuthPages> {
       _consent = false;
       _showPassword = false;
       _screen = screen;
+    });
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (_scrollController.hasClients) _scrollController.jumpTo(0);
     });
   }
 
@@ -149,6 +155,7 @@ class _AuthPagesState extends State<AuthPages> {
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 440),
             child: SingleChildScrollView(
+              controller: _scrollController,
               padding: const EdgeInsets.fromLTRB(20, 28, 20, 36),
               child: switch (_screen) {
                 _Screen.login => _login(),
@@ -253,11 +260,11 @@ class _AuthPagesState extends State<AuthPages> {
       ),
       const SizedBox(height: 22),
       Container(
-        padding: const EdgeInsets.all(18),
+        padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          color: Colors.white,
-          border: Border.all(color: const Color(0xFFE4E7E2)),
-          borderRadius: BorderRadius.circular(18),
+          color: AppTheme.surface,
+          border: Border.all(color: AppTheme.border),
+          borderRadius: BorderRadius.circular(16),
         ),
         child: const Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -332,8 +339,8 @@ class _AuthPagesState extends State<AuthPages> {
         width: double.infinity,
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          color: const Color(0xFFE2F4E8),
-          borderRadius: BorderRadius.circular(14),
+          color: AppTheme.successSurface,
+          borderRadius: BorderRadius.circular(16),
         ),
         child: const Text(
           'Jika email terdaftar, tautan pengaturan ulang akan dikirim ke email tersebut.',
@@ -419,18 +426,18 @@ class _AuthPagesState extends State<AuthPages> {
           hintText: hint,
           hintStyle: const TextStyle(color: _muted),
           filled: true,
-          fillColor: Colors.white,
+          fillColor: AppTheme.surface,
           contentPadding: const EdgeInsets.symmetric(
             horizontal: 16,
-            vertical: 17,
+            vertical: 16,
           ),
           border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(13),
-            borderSide: const BorderSide(color: Color(0xFFE1E4DF)),
+            borderRadius: BorderRadius.circular(12),
+            borderSide: const BorderSide(color: AppTheme.border),
           ),
           enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(13),
-            borderSide: const BorderSide(color: Color(0xFFE1E4DF)),
+            borderRadius: BorderRadius.circular(12),
+            borderSide: const BorderSide(color: AppTheme.border),
           ),
           suffixIcon: password
               ? IconButton(
@@ -458,6 +465,7 @@ class _AuthPagesState extends State<AuthPages> {
       onPressed: busy ? null : onPressed,
       style: FilledButton.styleFrom(
         backgroundColor: _green,
+        foregroundColor: AppTheme.surface,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       ),
       child: busy
@@ -467,7 +475,7 @@ class _AuthPagesState extends State<AuthPages> {
             )
           : Text(
               label,
-              style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600),
+              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
             ),
     ),
   );
@@ -493,7 +501,7 @@ class _InfoSection extends StatelessWidget {
         style: const TextStyle(
           fontSize: 15,
           height: 1.65,
-          color: Color(0xFF59635D),
+          color: AppTheme.textSecondary,
         ),
       ),
     ],

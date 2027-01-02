@@ -3,9 +3,16 @@ part of 'petani_pages.dart';
 typedef _JournalRow = Map<String, dynamic>;
 
 class _JournalView extends StatefulWidget {
-  const _JournalView(this.title, this.load, this.content, {this.index});
+  const _JournalView(
+    this.title,
+    this.load,
+    this.content, {
+    this.index,
+    this.showRefresh = true,
+  });
   final String title;
   final int? index;
+  final bool showRefresh;
   final Future<_JournalRow> Function(SupabaseClient) load;
   final Widget Function(BuildContext, _JournalRow, VoidCallback) content;
   @override
@@ -40,7 +47,12 @@ class _JournalViewState extends State<_JournalView> {
           );
         }
         return ListView(
-          padding: const EdgeInsets.fromLTRB(20, 28, 20, 40),
+          padding: EdgeInsets.fromLTRB(
+            20,
+            widget.showRefresh ? 28 : 15,
+            20,
+            40,
+          ),
           children: [
             Row(
               children: [
@@ -54,14 +66,15 @@ class _JournalViewState extends State<_JournalView> {
                     ),
                   ),
                 ),
-                IconButton(
-                  onPressed: refresh,
-                  tooltip: 'Muat ulang',
-                  icon: const Icon(Icons.refresh),
-                ),
+                if (widget.showRefresh)
+                  IconButton(
+                    onPressed: refresh,
+                    tooltip: 'Muat ulang',
+                    icon: const Icon(Icons.refresh),
+                  ),
               ],
             ),
-            const SizedBox(height: 20),
+            SizedBox(height: widget.showRefresh ? 20 : 15),
             widget.content(context, s.data!, refresh),
           ],
         );
@@ -69,7 +82,7 @@ class _JournalViewState extends State<_JournalView> {
     );
     return widget.index == null
         ? Scaffold(
-            backgroundColor: const Color(0xfffafaf6),
+            backgroundColor: _background,
             body: SafeArea(
               child: Center(
                 child: ConstrainedBox(
@@ -118,6 +131,7 @@ class PetaniActivityDetailPage extends StatelessWidget {
                   .select('id');
               return result.length == 1 && result.single['id'] == arg.id;
             }),
+            showRefresh: false,
           );
   }
 }
@@ -385,7 +399,7 @@ class _JournalEditorState extends State<JournalEditor> {
         children: [
           Text(
             a['name'],
-            style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+            style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
           ),
           Text(
             "${a['planting_schedules']['lands']['name']} · Tanam ${a['planting_schedules']['planting_date']}",
