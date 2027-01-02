@@ -3,9 +3,16 @@ part of 'petani_pages.dart';
 typedef _LandRow = Map<String, dynamic>;
 
 class _LandView extends StatefulWidget {
-  const _LandView(this.title, this.load, this.content, {this.index});
+  const _LandView(
+    this.title,
+    this.load,
+    this.content, {
+    this.index,
+    this.showRefresh = true,
+  });
   final String title;
   final int? index;
+  final bool showRefresh;
   final Future<_LandRow> Function(SupabaseClient) load;
   final Widget Function(BuildContext, _LandRow, VoidCallback) content;
   @override
@@ -16,7 +23,9 @@ class _LandViewState extends State<_LandView> {
   late Future<_LandRow> data = widget.load(Supabase.instance.client);
   void refresh() {
     if (mounted) {
-      setState(() => data = widget.load(Supabase.instance.client));
+      setState(() {
+        data = widget.load(Supabase.instance.client);
+      });
     }
   }
 
@@ -54,11 +63,12 @@ class _LandViewState extends State<_LandView> {
                     ),
                   ),
                 ),
-                IconButton(
-                  onPressed: refresh,
-                  tooltip: 'Muat ulang',
-                  icon: const Icon(Icons.refresh),
-                ),
+                if (widget.showRefresh)
+                  IconButton(
+                    onPressed: refresh,
+                    tooltip: 'Muat ulang',
+                    icon: const Icon(Icons.refresh),
+                  ),
               ],
             ),
             const SizedBox(height: 20),
@@ -69,7 +79,7 @@ class _LandViewState extends State<_LandView> {
     );
     return widget.index == null
         ? Scaffold(
-            backgroundColor: const Color(0xfffafaf6),
+            backgroundColor: _background,
             body: SafeArea(
               child: Center(
                 child: ConstrainedBox(
@@ -93,14 +103,20 @@ class PetaniLandListPage extends StatelessWidget {
       (db) => _loadLand(db, null),
       (c, d, reload) => Column(
         children: [
-          Text("${d['lands'].length} lahan terdaftar"),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: Text(
+              "${d['lands'].length} lahan terdaftar",
+              style: const TextStyle(color: _muted),
+            ),
+          ),
           const SizedBox(height: 16),
-          _greenButton('＋ Tambah Lahan', () async {
+          _greenButton('+ Tambah Lahan', () async {
             await Navigator.pushNamed(c, PetaniAddLandPage.routeName);
             reload();
           }),
           if (d['lands'].isEmpty) const Text('Belum ada lahan.'),
-          for (final l in d['lands'])
+          for (final l in d['lands']) ...[
             _card(
               child: Material(
                 color: Colors.transparent,
@@ -121,6 +137,8 @@ class PetaniLandListPage extends StatelessWidget {
                 ),
               ),
             ),
+            const SizedBox(height: 12),
+          ],
         ],
       ),
       index: 1,
@@ -138,46 +156,83 @@ class PetaniLandDetailPage extends StatelessWidget {
         ? const PetaniLandListPage()
         : _LandView('Detail Lahan', (db) => _loadLand(db, arg), (c, d, reload) {
             final l = d['land'];
-            return _card(
-              child: Column(
-                children: [
-                  for (final e in {
-                    'Nama': l['name'],
-                    'Lokasi': l['location'],
-                    'Kecamatan': l['districts']['name'],
-                    'Luas': "${l['area']} ha",
-                    'Lintang': l['latitude'],
-                    'Bujur': l['longitude'],
-                  }.entries)
-                    _detailRow(e.key, e.value?.toString() ?? '—'),
-                  _greenButton('Edit lahan', () async {
-                    await Navigator.pushNamed(
-                      c,
-                      PetaniAddLandPage.routeName,
-                      arguments: arg,
-                    );
-                    reload();
-                  }),
-                  if (_runningCycle(l) != null)
-                    _outlineButton(
-                      'Lihat jadwal',
-                      () => Navigator.pushNamed(
-                        c,
-                        PetaniScheduleDetailPage.routeName,
-                        arguments: _runningCycle(l)!['id'],
+            final schedule = _runningCycle(l);
+            final plantingDate = DateTime.tryParse(
+              schedule?['planting_date']?.toString() ?? '',
+            );
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _card(
+                  child: Column(
+                    children: [
+                      for (final e in {
+                        'Nama': l['name'],
+                        'Lokasi': l['location'],
+                        'Kecamatan': l['districts']['name'],
+                        'Luas': "${l['area']} ha",
+                        'Lintang': l['latitude'],
+                        'Bujur': l['longitude'],
+                      }.entries)
+                        _detailRow(e.key, e.value?.toString() ?? '—'),
+                      const SizedBox(height: 8),
+                      _outlineButton('Edit Lahan', () async {
+                        await Navigator.pushNamed(
+                          c,
+                          PetaniAddLandPage.routeName,
+                          arguments: arg,
+                        );
+                        reload();
+                      }),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 16),
+                const Text(
+                  'Jadwal Tanam',
+                  style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700),
+                ),
+                const SizedBox(height: 12),
+                _card(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        schedule == null
+                            ? 'Belum ada jadwal aktif'
+                            : 'Jadwal aktif',
+                        style: const TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.w700,
+                        ),
                       ),
-                    )
-                  else
-                    _outlineButton(
-                      'Buat jadwal',
-                      () => Navigator.pushNamed(
-                        c,
-                        PetaniScheduleFormPage.routeName,
-                        arguments: arg,
-                      ),
-                    ),
-                ],
-              ),
+                      if (plantingDate != null) ...[
+                        const SizedBox(height: 12),
+                        _detailRow('Tanggal tanam', _date(plantingDate)),
+                      ],
+                      const SizedBox(height: 12),
+                      if (schedule != null)
+                        _greenButton(
+                          'Lihat Jadwal',
+                          () => Navigator.pushNamed(
+                            c,
+                            PetaniScheduleDetailPage.routeName,
+                            arguments: schedule['id'],
+                          ),
+                        )
+                      else
+                        _outlineButton(
+                          'Buat Jadwal',
+                          () => Navigator.pushNamed(
+                            c,
+                            PetaniScheduleFormPage.routeName,
+                            arguments: arg,
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+              ],
             );
           });
   }
@@ -193,6 +248,7 @@ class PetaniAddLandPage extends StatelessWidget {
       arg == null ? 'Tambah Lahan' : 'Edit Lahan',
       (db) => _loadLand(db, arg as String?, edit: true),
       (c, d, reload) => LandEditor(d),
+      showRefresh: false,
     );
   }
 }
@@ -257,10 +313,17 @@ class _LandEditorState extends State<LandEditor> {
   late String? district = widget.data['land']?['district_id'];
   static const labels = {
     'name': 'Nama lahan',
-    'location': 'Lokasi',
-    'area': 'Luas (ha)',
+    'location': 'Lokasi lahan',
+    'area': 'Luas lahan',
     'latitude': 'Lintang (opsional)',
     'longitude': 'Bujur (opsional)',
+  };
+  static const hints = {
+    'name': 'Lahan Blok C',
+    'location': 'Dusun Krajan',
+    'area': '0,0',
+    'latitude': 'Contoh: -6,2',
+    'longitude': 'Contoh: 106,8',
   };
   bool busy = false;
   String? error;
@@ -315,46 +378,78 @@ class _LandEditorState extends State<LandEditor> {
       children: [
         for (final e in labels.entries) ...[
           if (e.key == 'area') ...[
-            const SizedBox(height: 16),
-            if (widget.data['districts'].isEmpty)
-              const Text('Kecamatan belum tersedia.'),
-            DropdownButtonFormField<String>(
-              initialValue: district,
-              isExpanded: true,
-              decoration: _decoration().copyWith(labelText: 'Kecamatan'),
-              items: [
-                for (final d in widget.data['districts'])
-                  DropdownMenuItem<String>(
-                    value: d['id'],
-                    child: Text("${d['name']} · ${d['regency']}"),
+            Padding(
+              padding: const EdgeInsets.only(top: 14),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text(
+                    'Kecamatan',
+                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
                   ),
-              ],
-              onChanged: widget.data["land"] != null
-                  ? null
-                  : (v) => district = v,
-              validator: (v) => v == null ? 'Pilih kecamatan' : null,
+                  const SizedBox(height: 8),
+                  if (widget.data['districts'].isEmpty)
+                    const Padding(
+                      padding: EdgeInsets.only(bottom: 8),
+                      child: Text('Kecamatan belum tersedia.'),
+                    ),
+                  DropdownButtonFormField<String>(
+                    initialValue: district,
+                    isExpanded: true,
+                    decoration: featureInput(null)
+                        .copyWith(hintText: 'Pilih kecamatan'),
+                    items: [
+                      for (final d in widget.data['districts'])
+                        DropdownMenuItem<String>(
+                          value: d['id'],
+                          child: Text("${d['name']} · ${d['regency']}"),
+                        ),
+                    ],
+                    onChanged: widget.data["land"] != null
+                        ? null
+                        : (v) => district = v,
+                    validator: (v) => v == null ? 'Pilih kecamatan' : null,
+                  ),
+                ],
+              ),
             ),
           ],
           Padding(
             padding: const EdgeInsets.only(top: 14),
-            child: TextFormField(
-              initialValue: values[e.key],
-              maxLength: e.key == 'location'
-                  ? 200
-                  : e.key == 'name'
-                  ? 100
-                  : null,
-              decoration: _decoration().copyWith(
-                labelText: e.value,
-                counterText: "",
-                suffixText: e.key == "area" ? "ha" : null,
-              ),
-              onChanged: (v) => values[e.key] = v,
-              validator: (v) => landError(
-                e.key,
-                v ?? '',
-                values[e.key == 'latitude' ? 'longitude' : 'latitude']!,
-              ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  e.value,
+                  style: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                TextFormField(
+                  initialValue: values[e.key],
+                  maxLength: e.key == 'location'
+                      ? 200
+                      : e.key == 'name'
+                      ? 100
+                      : null,
+                  decoration: featureInput(null).copyWith(
+                    hintText: hints[e.key],
+                    counterText: "",
+                    suffixText: e.key == "area" ? "ha" : null,
+                    helperText: e.key == 'area'
+                        ? 'Masukkan angka lebih dari 0, contoh 0,8'
+                        : null,
+                  ),
+                  onChanged: (v) => values[e.key] = v,
+                  validator: (v) => landError(
+                    e.key,
+                    v ?? '',
+                    values[e.key == 'latitude' ? 'longitude' : 'latitude']!,
+                  ),
+                ),
+              ],
             ),
           ),
         ],
@@ -382,12 +477,19 @@ class _LandSummary extends StatelessWidget {
       if (state.connectionState != ConnectionState.done) {
         return const LinearProgressIndicator();
       }
-      final land = state.data?['lands']?.firstOrNull;
+      final lands = state.data?['lands'];
+      final _LandRow? land = lands is List && lands.isNotEmpty
+          ? Map<String, dynamic>.from(lands.first)
+          : null;
+      final schedule = land == null ? null : _runningCycle(land);
+      final plantingDate = DateTime.tryParse(
+        schedule?['planting_date']?.toString() ?? '',
+      );
       return Container(
-        padding: const EdgeInsets.all(20),
+        padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
           color: _green,
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(16),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -406,11 +508,20 @@ class _LandSummary extends StatelessWidget {
                 "${land['districts']['name']} · ${land['area']} ha",
                 style: const TextStyle(color: Colors.white),
               ),
+            if (land != null) ...[
+              const SizedBox(height: 12),
+              Text(
+                schedule == null
+                    ? 'Belum ada jadwal aktif'
+                    : 'Jadwal aktif${plantingDate == null ? '' : ' · Tanam ${_date(plantingDate)}'}',
+                style: const TextStyle(color: Colors.white),
+              ),
+            ],
             TextButton(
               onPressed: () =>
                   Navigator.pushNamed(context, PetaniLandListPage.routeName),
               child: const Text(
-                'Lahan Saya →',
+                'Lihat Lahan Saya',
                 style: TextStyle(color: Colors.white),
               ),
             ),

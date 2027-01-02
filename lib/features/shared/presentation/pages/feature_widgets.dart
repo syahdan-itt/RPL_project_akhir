@@ -149,7 +149,7 @@ class _RemoteContentState<T> extends State<RemoteContent<T>> {
   }
 }
 
-InputDecoration featureInput(String label) {
+InputDecoration featureInput(String? label) {
   OutlineInputBorder outline(Color color) => OutlineInputBorder(
     borderRadius: BorderRadius.circular(12),
     borderSide: BorderSide(color: color),
