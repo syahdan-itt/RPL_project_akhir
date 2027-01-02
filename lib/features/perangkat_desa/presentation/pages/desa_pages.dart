@@ -1,20 +1,21 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:rpl_flutter/core/theme/app_theme.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'district_summary_page.dart';
 export 'district_summary_page.dart';
 part 'guide.dart';
 
-const green = Color(0xFF195D3D);
-const pale = Color(0xFFE2F4E8);
-const muted = Color(0xFF68736D);
+const green = AppTheme.primary;
+const pale = AppTheme.successSurface;
+const muted = AppTheme.textSecondary;
 
 Widget card(Widget child) => Container(
-  padding: const EdgeInsets.all(18),
+  padding: const EdgeInsets.all(16),
   decoration: BoxDecoration(
-    color: Colors.white,
-    border: Border.all(color: const Color(0xFFE2E5E0)),
-    borderRadius: BorderRadius.circular(18),
+    color: AppTheme.surface,
+    border: Border.all(color: AppTheme.border),
+    borderRadius: BorderRadius.circular(16),
   ),
   child: child,
 );
@@ -28,12 +29,12 @@ InputDecoration desaInput({
   suffixText: suffix,
   suffixIcon: icon == null ? null : Icon(icon),
   filled: filled,
-  fillColor: filled ? pale : Colors.white,
+  fillColor: filled ? pale : AppTheme.surface,
   contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 18),
-  border: OutlineInputBorder(borderRadius: BorderRadius.circular(14)),
+  border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
   enabledBorder: OutlineInputBorder(
-    borderRadius: BorderRadius.circular(14),
-    borderSide: const BorderSide(color: Color(0xFFE2E5E0)),
+    borderRadius: BorderRadius.circular(12),
+    borderSide: const BorderSide(color: AppTheme.border),
   ),
 );
 Widget desaLabel(String text) => Padding(
@@ -50,7 +51,7 @@ class DesaShell extends StatelessWidget {
   final Widget child;
   @override
   Widget build(BuildContext context) => Scaffold(
-    backgroundColor: const Color(0xFFFAFAF6),
+    backgroundColor: AppTheme.background,
     body: SafeArea(child: child),
     bottomNavigationBar: NavigationBar(
       selectedIndex: index,

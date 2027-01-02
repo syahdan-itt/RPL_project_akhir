@@ -3,9 +3,16 @@ part of 'desa_pages.dart';
 typedef _GuideRow = Map<String, dynamic>;
 
 class _GuideView extends StatefulWidget {
-  const _GuideView(this.title, this.load, this.content, {this.index});
+  const _GuideView(
+    this.title,
+    this.load,
+    this.content, {
+    this.index,
+    this.showRefresh = true,
+  });
   final String title;
   final int? index;
+  final bool showRefresh;
   final Future<_GuideRow> Function(SupabaseClient) load;
   final Widget Function(BuildContext, _GuideRow, VoidCallback) content;
   @override
@@ -40,7 +47,12 @@ class _GuideViewState extends State<_GuideView> {
           );
         }
         return ListView(
-          padding: const EdgeInsets.fromLTRB(20, 28, 20, 40),
+          padding: EdgeInsets.fromLTRB(
+            20,
+            widget.showRefresh ? 28 : 16,
+            20,
+            40,
+          ),
           children: [
             Row(
               children: [
@@ -54,11 +66,12 @@ class _GuideViewState extends State<_GuideView> {
                     ),
                   ),
                 ),
-                IconButton(
-                  onPressed: refresh,
-                  tooltip: 'Muat ulang',
-                  icon: const Icon(Icons.refresh),
-                ),
+                if (widget.showRefresh)
+                  IconButton(
+                    onPressed: refresh,
+                    tooltip: 'Muat ulang',
+                    icon: const Icon(Icons.refresh),
+                  ),
               ],
             ),
             const SizedBox(height: 20),
@@ -69,7 +82,7 @@ class _GuideViewState extends State<_GuideView> {
     );
     return widget.index == null
         ? Scaffold(
-            backgroundColor: const Color(0xfffafaf6),
+            backgroundColor: AppTheme.background,
             body: SafeArea(
               child: Center(
                 child: ConstrainedBox(
@@ -258,6 +271,7 @@ Widget _editGuide(bool k, Object? arg) => _GuideView(
     }
     return GuideForm(k, d, action, target);
   },
+  showRefresh: false,
 );
 String? guideError(
   String key,
@@ -472,7 +486,7 @@ class _GuideFormState extends State<GuideForm> {
                 decoration: desaInput().copyWith(
                   labelText: e.value,
                   filled: true,
-                  fillColor: Colors.white,
+                  fillColor: AppTheme.surface,
                 ),
                 onChanged: (v) => values[e.key] = v,
                 validator: (v) => guideError(e.key, v ?? '', values, [
