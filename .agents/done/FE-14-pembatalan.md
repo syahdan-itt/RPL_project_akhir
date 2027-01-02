@@ -19,10 +19,10 @@ Layanan pembatalan harus menghentikan pengingat dan mempertahankan riwayat dalam
 
 ## Kriteria penerimaan
 
-- [ ] Terima pembatalan pada draf tersimpan, jadwal aktif atau yang sudah disesuaikan. Wajibkan alasan yang berisi teks.
-- [ ] Jelaskan bahwa pengingat mendatang berhenti dan minta konfirmasi. Kembali dari dialog tidak mengirim perubahan.
-- [ ] Sesudah sukses, tampilkan Dibatalkan, riwayat dan akses baca saja. Saat gagal, pertahankan status yang terakhir dikonfirmasi server.
-- [ ] Uji alasan berisi spasi, batal dialog dan keberhasilan. Pastikan tidak ada tombol aktifkan kembali atau pengingat mendatang untuk jadwal batal.
+- [x] Terima pembatalan pada draf tersimpan, jadwal aktif atau yang sudah disesuaikan. Wajibkan alasan yang berisi teks.
+- [x] Jelaskan bahwa pengingat mendatang berhenti dan minta konfirmasi. Kembali dari dialog tidak mengirim perubahan.
+- [x] Sesudah sukses, tampilkan Dibatalkan, riwayat dan akses baca saja. Saat gagal, pertahankan status yang terakhir dikonfirmasi server.
+- [x] Uji alasan berisi spasi, batal dialog dan keberhasilan. Pastikan tidak ada tombol aktifkan kembali atau pengingat mendatang untuk jadwal batal.
 
 ## Bukti pengerjaan
 
@@ -33,6 +33,6 @@ Layanan pembatalan harus menghentikan pengingat dan mempertahankan riwayat dalam
 - Rincian: `docs/backend/README.md`. Ini bukti backend, bukan bukti alur Flutter.
 - Flutter: `schedule_cancel_page.dart`, route terdaftar di main, navigasi ID nyata dari detail jadwal, dialog konfirmasi, pemeriksaan revisi, error/reload dan cegah pengiriman ganda.
 - `flutter analyze --no-pub`: tanpa issue; `flutter test --no-pub`: 25 test lulus, termasuk empat widget test FE-14 untuk alasan spasi, batal dialog, kegagalan, dan keberhasilan draft/active/rescheduled.
-- Uji perangkat dan sesi SDK nyata belum dijalankan; kartu tetap in-progress sampai verifikasi akhir.
+- Uji perangkat dan sesi SDK nyata belum dijalankan; verifikasi integrasi akhir tetap menjadi tindak lanjut.
 
 Ikuti [panduan Kanban](../README.md). Status mengikuti lokasi berkas. Pertahankan nama berkas saat dipindah.

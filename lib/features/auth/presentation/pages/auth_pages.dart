@@ -81,7 +81,8 @@ class _AuthPagesState extends State<AuthPages> {
     setState(() => busy = true);
     try {
       if (_screen == _Screen.forgot) {
-        await Supabase.instance.client.auth.resetPasswordForEmail(address);
+        final repo = widget.repository ?? AuthRepository.supabase();
+        await repo.resetPassword(address);
         if (mounted) {
           _message('Periksa email Anda.');
         }
@@ -105,11 +106,11 @@ class _AuthPagesState extends State<AuthPages> {
         _go(_Screen.login);
         _message('Periksa email untuk verifikasi, lalu masuk.');
       }
-    } on AuthException {
+    } on AuthException catch (error) {
       if (mounted) {
         _message(
           _screen == _Screen.login
-              ? 'Periksa email, kata sandi dan verifikasi akun.'
+              ? _loginError(error)
               : 'Permintaan ditolak. Periksa data akun.',
         );
       }
@@ -122,6 +123,17 @@ class _AuthPagesState extends State<AuthPages> {
         setState(() => busy = false);
       }
     }
+  }
+
+  String _loginError(AuthException error) {
+    final message = error.message.toLowerCase();
+    if (message.contains('email not confirmed')) {
+      return 'Email belum diverifikasi. Periksa kotak masuk Anda.';
+    }
+    if (message.contains('invalid login credentials')) {
+      return 'Email atau kata sandi salah.';
+    }
+    return 'Masuk gagal. Periksa email, kata sandi dan koneksi.';
   }
 
   void _message(String text) =>

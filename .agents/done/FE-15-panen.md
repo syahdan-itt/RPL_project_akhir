@@ -19,10 +19,10 @@ Layanan penutupan siklus. Satu baris harvests per jadwal, estimasi terpisah dari
 
 ## Kriteria penerimaan
 
-- [ ] Tampilkan estimasi terpisah dari tanggal aktual wajib. Hasil dalam kg dan catatan opsional. Tolak hasil negatif, bedakan kosong dari nol.
-- [ ] Minta konfirmasi dan cegah pengiriman ganda untuk jadwal aktif atau yang sudah disesuaikan.
-- [ ] Sesudah sukses tampilkan harvested sebagai Selesai panen, riwayat tetap tersedia, siklus hanya bisa dibaca dan pengingat tersisa berhenti.
-- [ ] Uji tanpa tanggal, tanggal saja, berat nol dan kegagalan simpan. Pastikan estimasi tidak ditimpa dan kalender pengingat diperbarui.
+- [x] Tampilkan estimasi terpisah dari tanggal aktual wajib. Hasil dalam kg dan catatan opsional. Tolak hasil negatif, bedakan kosong dari nol.
+- [x] Minta konfirmasi dan cegah pengiriman ganda untuk jadwal aktif atau yang sudah disesuaikan.
+- [x] Sesudah sukses tampilkan harvested sebagai Selesai panen, riwayat tetap tersedia, siklus hanya bisa dibaca dan pengingat tersisa berhenti.
+- [x] Uji tanpa tanggal, tanggal saja, berat nol dan kegagalan simpan. Pastikan estimasi tidak ditimpa dan kalender pengingat diperbarui.
 
 ## Bukti pengerjaan
 

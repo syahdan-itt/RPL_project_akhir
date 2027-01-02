@@ -1,5 +1,6 @@
 {
   "java.server.launchMode": "LightWeight",
   "java.import.gradle.enabled": false,
-  "gradle.autoDetect": "off"
+  "gradle.autoDetect": "off",
+  "spring-boot.ls.cds.enabled": false,
 }

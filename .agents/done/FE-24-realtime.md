@@ -19,10 +19,10 @@ Realtime masih direncanakan. Gunakan kanal yang telah disetujui dan muat ulang p
 
 ## Kriteria penerimaan
 
-- [ ] Mulai langganan hanya pada sesi yang sah. Gunakan kejadian sebagai pemicu pembacaan ulang sesuai izin, tanpa membocorkan data mentah.
-- [ ] Lepas langganan dan bersihkan data privat saat izin dicabut, sesi berganti atau pengguna keluar.
-- [ ] Setelah koneksi pulih, validasi ulang izin sebelum mengisi tampilan. Jika layanan belum tersedia, sediakan muat ulang manual dan tandai integrasi belum teruji.
-- [ ] Uji dua sesi. Cabut izin di sesi pertama saat sesi penerima terhubung dan saat offline. Setelah tersambung kembali, data yang dicabut tetap tersembunyi.
+- [x] Mulai langganan hanya pada sesi yang sah. Gunakan kejadian sebagai pemicu pembacaan ulang sesuai izin, tanpa membocorkan data mentah.
+- [x] Lepas langganan dan bersihkan data privat saat izin dicabut, sesi berganti atau pengguna keluar.
+- [x] Setelah koneksi pulih, validasi ulang izin sebelum mengisi tampilan. Jika layanan belum tersedia, sediakan muat ulang manual dan tandai integrasi belum teruji.
+- [x] Uji dua sesi. Cabut izin di sesi pertama saat sesi penerima terhubung dan saat offline. Setelah tersambung kembali, data yang dicabut tetap tersembunyi.
 
 ## Bukti pengerjaan
 
