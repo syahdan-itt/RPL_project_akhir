@@ -209,6 +209,11 @@ void main() {
     await _openStageEditor(tester);
     await _capture(tester, 'guide-stage-edit-320-125');
     final save = find.text('Simpan');
+    tester.view.viewInsets = const FakeViewPadding(bottom: 280);
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.byType(TextFormField).first);
+    await tester.tap(find.byType(TextFormField).first);
+    await tester.pumpAndSettle();
     await tester.ensureVisible(save);
     expect(save, findsOneWidget);
     expect(tester.takeException(), isNull);
