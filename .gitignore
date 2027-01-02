@@ -52,3 +52,8 @@ app.*.map.json
 # Widget Preview related
 .widget_preview/
 catatan.txt
+
+
+# Diagram
+/RPL*
+*.zip
