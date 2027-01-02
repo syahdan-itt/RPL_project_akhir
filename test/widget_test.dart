@@ -27,6 +27,21 @@ class FakeAuth extends Fake implements AuthRepository {
   }
 }
 
+class SuccessfulAuth extends FakeAuth {
+  @override
+  Future<bool> signUp({
+    required String fullname,
+    required String contact,
+    required bool consent,
+    required String email,
+    required String password,
+  }) async {
+    calls++;
+    expect(consent, isTrue);
+    return true;
+  }
+}
+
 void main() {
   test('Empat peran terpisah', () {
     for (final r in roleHomes.keys) {
@@ -88,5 +103,28 @@ void main() {
     await t.pumpAndSettle();
     expect(repo.calls, 1);
     expect(find.text('Email atau kata sandi salah.'), findsOneWidget);
+  });
+
+  testWidgets('Persetujuan berhasil mengirim sekali dan kembali ke masuk', (
+    t,
+  ) async {
+    final repo = SuccessfulAuth();
+    await t.pumpWidget(MaterialApp(home: AuthPages(repository: repo)));
+    await t.tap(find.text('Daftar sebagai Petani'));
+    await t.enterText(find.byType(TextField).at(0), 'Uji');
+    await t.enterText(find.byType(TextField).at(1), 'uji@example.org');
+    await t.enterText(find.byType(TextField).at(2), '08123456789');
+    await t.enterText(find.byType(TextField).at(3), '12345678');
+    await t.tap(find.text('Lanjutkan'));
+    await t.pumpAndSettle();
+    await t.tap(find.byType(Checkbox));
+    await t.pumpAndSettle();
+    final submit = find.text('Daftar sebagai Petani');
+    await t.tap(submit);
+    await t.tap(submit);
+    await t.pumpAndSettle();
+    expect(repo.calls, 1);
+    expect(find.text('Masuk'), findsOneWidget);
+    expect(find.textContaining('Periksa email untuk verifikasi'), findsOneWidget);
   });
 }
