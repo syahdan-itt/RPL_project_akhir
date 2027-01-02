@@ -1,0 +1,35 @@
+## FE-25 Revisi UI
+
+| Informasi | Rincian |
+|---|---|
+| PIC GitHub | @syahdan-itt |
+| Branch aktif | feat/fe-25-revisi-ui |
+
+- Gunakan ukuran logis 390 × 844, khusus PTN-08 390 × 845. PNG diekspor 2×. File `-viewport.png` hanya memperlihatkan bagian yang tampak. Pertahankan seluruh konten di bawahnya, kemampuan gulir, SafeArea dan akses tombol saat keyboard terbuka.
+- Ikuti spesifikasi untuk Plus Jakarta Sans 400/600/700, warna utama `#1B5E3B`, latar `#F7F8F4`, teks `#18251D`, margin 20, kartu radius 16, tombol utama tinggi 52 dan radius 12. Izinkan tinggi bertambah saat teks membesar. ZIP tidak memuat font. Gunakan aset berlisensi yang tersedia atau laporkan font pengganti dan selisihnya.
+- Pakai tema dan widget bersama sesuai pola repo. Pertahankan struktur `part` Dart. Jangan mengganti data dinamis dengan nama, angka atau tanggal dari contoh. Pertahankan aksi, validasi, status memuat/kosong/gagal, batas akses tiap peran, sesi, persetujuan dan konfirmasi tindakan sensitif. Jangan mengubah kontrak Supabase, skema atau logika bisnis.
+- Bila desain berbeda dari aturan akses, pertahankan aturan akses dan catat perbedaannya. Jangan menambahkan fitur baru demi meniru PNG.
+
+## 4. Verifikasi dan serah terima
+
+1. Catat hasil awal tes terkait sebelum mengubah kode. Sesudahnya jalankan `dart format` hanya pada file Dart yang diubah dan ulangi tes batch, misalnya `flutter test test/widget_test.dart test/session_test.dart`. Jika ada kegagalan lama, pisahkan dari regresi baru. Jangan melonggarkan assertion demi meluluskan tes.
+2. Render setiap tampilan yang dikerjakan dengan data sintetis di ukuran acuan. Bandingkan dengan PNG dan catat bukti per ID. Uji juga 320 × 700 pada skala teks 125%, gulir, tombol, kembali dan dialog yang relevan. Tambah tes layout bila belum tercakup. `test/feature_layout_test.dart` hanya mencakup empat kasus awal.
+3. Sebelum menutup kartu jalankan `flutter analyze`, `flutter test` dan `git diff --check`. Tinjau daftar perubahan. Hindari memasukkan ZIP, ekstraksi, kredensial, data pribadi, keluaran build dan edit orang lain. Bila publikasi diizinkan, gunakan commit kecil seperti `style(ui): align farmer land screens (FE-25)` dan satu PR FE-25 untuk semua batch. Jangan merge sendiri.
+
+## Kriteria penerimaan
+
+- [ ] Batch 0 selesai dan komponen bersama sudah diperiksa pada dua tampilan acuan.
+- [ ] Batch 1–8 mencakup seluruh 38 tampilan aplikasi dengan bukti dan selisih per ID.
+- [ ] Layout tetap terbaca tanpa overflow dan semua aksi dapat dijangkau pada kedua ukuran uji.
+- [ ] Alur, validasi, pembatasan peran dan status data yang relevan tetap berfungsi.
+- [ ] Analisis, tes lengkap dan pemeriksaan diff lulus. Tidak ada hambatan yang belum diselesaikan.
+
+Pindahkan kartu ke `.agents/done/` hanya setelah semua kriteria terpenuhi. Selama masih ada yang tertunda, simpan progres di `.agents/in-progress/`.
+
+## Bukti pengerjaan dan titik lanjut
+
+Tambahkan satu baris per sesi. Tulis ID lengkap yang sudah diperiksa, termasuk varian, agar sesi berikutnya tidak mengulang pekerjaan.
+
+| Batch dan ID | File dan perubahan | Render, ukuran dan selisih | Perintah tes dan hasil | Hambatan dan ID berikutnya |
+|---|---|---|---|---|
+| Batch 0 — token bersama | `lib/core/theme/app_theme.dart`, `lib/features/shared/presentation/pages/feature_widgets.dart`, `test/fe25_shared_theme_test.dart`; selaraskan token tema, latar, warna aksi, kartu, border dan input tanpa mengubah alur produk. | AUTH-01 dan PTN-02 diperiksa sebagai acuan. Komponen bersama dirender pada 390×844 dan 320×700/skala teks 125%; warna utama #1B5E3B, latar #F7F8F4, teks #18251D, kartu radius/padding 16, input radius 12. Plus Jakarta Sans tidak ada di ZIP; capture memakai Roboto SDK dan aplikasi tetap memakai font sistem. | Baseline `flutter test test/feature_layout_test.dart test/widget_test.dart`: 6 lulus, 2 gagal pada test login dan persetujuan (finder ambigu/tidak terlihat). Sesudah: `flutter test test/fe25_shared_theme_test.dart test/feature_layout_test.dart` lulus (7); `flutter analyze` tiga file lulus. | Batch 0 lulus; baseline dua kegagalan widget dicatat untuk ditinjau pada batch autentikasi. Lanjut batch 1 (AUTH-01–04). |
