@@ -22,6 +22,8 @@ class FeaturePage extends StatelessWidget {
     appBar: AppBar(
       title: Text(title, style: const TextStyle(fontWeight: FontWeight.w700)),
       actions: actions,
+      backgroundColor: AppTheme.background,
+      surfaceTintColor: Colors.transparent,
     ),
     body: SafeArea(
       child: Center(
