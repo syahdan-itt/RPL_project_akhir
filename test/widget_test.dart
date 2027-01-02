@@ -12,6 +12,7 @@ class FakeAuth extends Fake implements AuthRepository {
     calls++;
     throw const AuthException('Invalid login credentials');
   }
+
   @override
   Future<bool> signUp({
     required String fullname,
@@ -99,7 +100,9 @@ void main() {
     await t.pumpWidget(MaterialApp(home: AuthPages(repository: repo)));
     await t.enterText(find.byType(TextField).at(0), 'uji@example.org');
     await t.enterText(find.byType(TextField).at(1), 'salah');
-    await t.tap(find.text('Masuk'));
+    final submit = find.widgetWithText(FilledButton, 'Masuk');
+    await t.ensureVisible(submit);
+    await t.tap(submit);
     await t.pumpAndSettle();
     expect(repo.calls, 1);
     expect(find.text('Email atau kata sandi salah.'), findsOneWidget);
@@ -115,16 +118,28 @@ void main() {
     await t.enterText(find.byType(TextField).at(1), 'uji@example.org');
     await t.enterText(find.byType(TextField).at(2), '08123456789');
     await t.enterText(find.byType(TextField).at(3), '12345678');
-    await t.tap(find.text('Lanjutkan'));
+    final next = find.widgetWithText(FilledButton, 'Lanjutkan');
+    await t.enterText(find.byType(TextField).at(0), 'Uji');
+    await t.enterText(find.byType(TextField).at(1), 'uji@example.org');
+    await t.enterText(find.byType(TextField).at(2), '08123456789');
+    await t.enterText(find.byType(TextField).at(3), '12345678');
+    await t.ensureVisible(next);
+    await t.tap(next);
     await t.pumpAndSettle();
-    await t.tap(find.byType(Checkbox));
+    final consent = find.byType(Checkbox);
+    await t.ensureVisible(consent);
+    await t.tap(consent);
     await t.pumpAndSettle();
-    final submit = find.text('Daftar sebagai Petani');
+    final submit = find.widgetWithText(FilledButton, 'Daftar sebagai Petani');
+    await t.ensureVisible(submit);
     await t.tap(submit);
     await t.tap(submit);
     await t.pumpAndSettle();
     expect(repo.calls, 1);
-    expect(find.text('Masuk'), findsOneWidget);
-    expect(find.textContaining('Periksa email untuk verifikasi'), findsOneWidget);
+    expect(find.widgetWithText(FilledButton, 'Masuk'), findsOneWidget);
+    expect(
+      find.textContaining('Periksa email untuk verifikasi'),
+      findsOneWidget,
+    );
   });
 }
